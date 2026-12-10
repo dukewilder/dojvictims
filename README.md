@@ -13,7 +13,7 @@ DOJ Victims is an independent citizen project. It keeps a public list of America
 
 ## Brand files
 
-The `brand` folder holds the Lady Justice engraving as transparent PNGs in gold and navy, and the scales alone as SVG in gold and navy. The icons are the gold scales on navy.
+The `brand` folder holds Lady Justice as transparent PNGs in solid gold and navy, the original fine engraving in gold, and the scales alone as SVG in gold and navy. The icons are the gold scales on navy.
 
 ## Type
 
