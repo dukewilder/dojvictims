@@ -2,7 +2,7 @@
 
 ## The mark
 
-- **Lockup:** Lady Justice over the name, with the star rule. Use it wherever there's room.
+- **Lockup:** Lady Justice standing on the plinth (a heavy gold rule over a fine one, with the star set in the middle) and the name below it. Use it wherever there's room.
 - **Wordmark:** "Doj" in script set into VICTIMS. Use it where the lockup won't fit.
 - **Scales:** the scales from Lady Justice's hand, on their own. Use them for app icons, browser tabs and tiny spaces.
 
@@ -14,7 +14,7 @@ Every SVG is fully outlined, so it needs no fonts installed.
 | `social/` | Share image 1200×630, X header 1500×500, Facebook cover 1640×624, LinkedIn banner 1584×396, YouTube banner 2560×1440 (content sits inside YouTube's 1546×423 safe area), square post 1080×1080, story 1080×1920 |
 | `avatar/` | Lady Justice profile picture (the main one) and a scales alternative, 1000×1000, safe for circle crops |
 | `icons/` | The scales as favicon.ico (16, 32, 48), icon.svg, apple-touch-icon 180, and 192 and 512 app icons |
-| top level | Lady Justice art in gold and in navy at full strength (the website alone uses a faded version), plus the original engraving. `brand-sheet.png` is a one-page overview to share. |
+| top level | Lady Justice art in gold and in navy at full strength, plus the original engraving. `brand-sheet.png` is a one-page overview to share. |
 
 ## Colors
 

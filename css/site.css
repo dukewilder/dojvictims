@@ -54,8 +54,15 @@ fieldset{border:0;min-width:0}
 .split{display:none}
 .masthead{text-align:center}
 .crest{display:block;text-decoration:none;color:var(--gold)}
-.banner{width:min(100%,var(--art-max,800px),max(330px,calc((100svh - 720px) * 2.4)));margin:0 auto}
-.wordmark{display:block;margin-top:8px;font-family:var(--serif);font-weight:700;font-size:clamp(40px,5.2vw,68px);line-height:1.05;letter-spacing:.18em;text-indent:.18em;text-transform:uppercase;color:var(--gold)}
+.figure{display:block;width:min(100%,var(--art-max,800px),max(330px,calc((100svh - 740px) * 2.4)));margin:0 auto;container-type:inline-size}
+.banner{width:100%}
+/* the plinth she stands on: a heavy gold rule over a fine one, with the star set in. Scales with the art. */
+.plinth{--heavy:max(2px,.5cqw);--star:max(13px,3cqw);display:flex;align-items:flex-start;gap:max(8px,2cqw)}
+.plinth > span{flex:1;display:flex;flex-direction:column;gap:max(2px,.5cqw)}
+.plinth i{display:block;height:var(--heavy);background:var(--gold)}
+.plinth b{display:block;height:1px;background:var(--gold);opacity:.8}
+.plinth svg{flex:none;width:var(--star);height:var(--star);margin-top:calc((var(--heavy) - var(--star)) / 2);fill:var(--gold)}
+.wordmark{display:block;margin-top:34px;font-family:var(--serif);font-weight:700;font-size:clamp(40px,5.2vw,68px);line-height:1.05;letter-spacing:.18em;text-indent:.18em;text-transform:uppercase;color:var(--gold)}
 /* The name: "doj" in a formal script set into the capitals, the way an engraved lockup sets a small word */
 .scr{display:inline-block;width:2.4045em;height:1.6605em;vertical-align:calc(-0.4785em + .04em + .6em);margin:-.6em .1em -.6em 0;fill:var(--gold-hi);overflow:visible}
 .rule{display:flex;align-items:center;gap:16px;width:min(560px,80%);margin:20px auto 0}
@@ -64,7 +71,7 @@ fieldset{border:0;min-width:0}
 .rule svg{flex:none;width:18px;height:18px;fill:var(--gold)}
 
 /* hero */
-.hero{padding-top:30px;text-align:center}
+.hero{padding-top:44px;text-align:center}
 .hero h1{max-width:16ch;margin:0 auto;font-family:var(--serif);font-weight:700;font-size:clamp(46px,5.6vw,78px);line-height:1;letter-spacing:-.005em;color:var(--ivory);text-wrap:balance}
 .sigline{display:flex;align-items:flex-end;gap:14px;width:var(--sigw);margin:56px auto 0}
 .sigline .x{font-family:var(--serif);font-weight:700;font-size:40px;line-height:1;margin-bottom:-3px;color:var(--gold-hi)}
@@ -183,11 +190,11 @@ footer{padding:48px 0 48px;background:var(--deep);border-top:1px solid var(--lin
 @media (max-width:560px){
   body{font-size:17px}
   .doc{padding:26px 0 var(--sec)}
-  .banner{width:84%}
-  .wordmark{font-size:38px;white-space:nowrap;letter-spacing:.12em;text-indent:.12em}
+  .figure{width:84%}
+  .wordmark{margin-top:26px;font-size:38px;white-space:nowrap;letter-spacing:.12em;text-indent:.12em}
   .rule{margin-top:20px;width:90%}
   .rule svg{width:16px;height:16px}
-  .hero{padding-top:30px}
+  .hero{padding-top:40px}
   .sigline{margin-top:56px;gap:10px}
   .sigline .x{font-size:30px;margin-bottom:-2px}
   .actions{gap:12px}
@@ -206,9 +213,8 @@ footer{padding:48px 0 48px;background:var(--deep);border-top:1px solid var(--lin
   .doc{display:grid;grid-template-columns:minmax(0,1fr) 1px minmax(0,1fr);column-gap:clamp(48px,5vw,88px);align-items:center;max-width:1560px;min-height:100svh;margin:0 auto;padding:48px clamp(48px,4vw,80px);background:radial-gradient(ellipse 60% 75% at 26% 50%,rgba(46,74,140,.24),rgba(46,74,140,.08) 45%,transparent 75%)}
   .doc .wrap{max-width:none;padding:0}
   .split{display:block;align-self:stretch;margin:12vh 0;background:linear-gradient(transparent,var(--gold) 25%,var(--gold) 75%,transparent);opacity:.55}
-  .banner{width:100%;max-width:700px}
-  .wordmark{font-size:clamp(48px,3.9vw,72px);margin-top:10px;white-space:nowrap}
-  .rule{width:80%;margin-top:22px}
+  .figure{width:100%;max-width:700px}
+  .wordmark{font-size:clamp(48px,3.9vw,72px);margin-top:38px;white-space:nowrap}
   .hero{padding:0}
   :root{--sigw:min(560px, 36vw)}
   .hero h1{max-width:none;font-size:clamp(56px,4.6vw,88px)}
