@@ -73,13 +73,12 @@ fieldset{border:0;min-width:0}
 h2{font-family:var(--serif);font-weight:700;font-size:clamp(40px,5vw,60px);line-height:1.05;color:var(--gold);text-wrap:balance}
 .lede{margin-top:18px;text-wrap:balance;font-size:clamp(18px,1.7vw,20px);line-height:1.6;color:var(--soft)}
 
-/* the list: gold names. A slow, constant roll; static and stacked without JS or with reduced motion. */
+/* the list: gold names on a slowly turning wheel. Static and stacked without JS or with reduced motion. */
 .roll{text-align:center}
 .names li{font-family:var(--serif);font-weight:700;font-size:clamp(30px,4.2vw,50px);line-height:1.15;color:var(--gold-hi);padding:.16em 0;text-wrap:balance}
-.roll.live{--row:clamp(58px,7.2vw,84px);height:calc(var(--row) * 5);overflow:hidden;-webkit-mask-image:linear-gradient(transparent,#000 24%,#000 76%,transparent);mask-image:linear-gradient(transparent,#000 24%,#000 76%,transparent)}
-.roll.live .names{animation:roll var(--dur,40s) linear infinite;will-change:transform}
-.roll.live .names li{display:flex;align-items:center;justify-content:center;height:var(--row);padding:0 8px;white-space:nowrap}
-@keyframes roll{to{transform:translateY(-50%)}}
+.roll.live{--row:clamp(56px,7vw,84px);position:relative;height:calc(var(--row) * 6);overflow:hidden;-webkit-mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent)}
+.roll.live .names{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.wheel span{position:absolute;left:0;right:0;top:50%;height:var(--row);margin-top:calc(var(--row) / -2);display:flex;align-items:center;justify-content:center;padding:0 8px;white-space:nowrap;font-family:var(--serif);font-weight:700;font-size:clamp(30px,4.2vw,50px);line-height:1;color:var(--gold-hi);will-change:transform,opacity}
 
 /* the form: one column, GOV.UK-style patterns on navy */
 .group{margin-top:56px}

@@ -7,19 +7,55 @@
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (roll && !reduce) startRoll(roll);
 
-  // One copy of the names follows the originals, so moving up by half the list loops without a seam.
-  // Copies are hidden from screen readers, which read each name once.
+  // The names sit on a drum that turns slowly and never stops. Each name is placed by its angle on the drum:
+  // up or down by the sine, squashed by the cosine, so names bunch up and dim toward the top and bottom.
+  // Screen readers get the plain list, which stays in the page but out of sight.
   function startRoll(box) {
-    var list = box.querySelector('.names');
-    var originals = Array.prototype.slice.call(list.children);
-    if (originals.length < 6) return;      // too few to fill the window; leave the plain list
-    originals.forEach(function (li) {
-      var c = li.cloneNode(true);
-      c.setAttribute('aria-hidden', 'true');
-      list.appendChild(c);
-    });
-    box.style.setProperty('--dur', (originals.length * 3.6) + 's');
+    var names = Array.prototype.map.call(box.querySelectorAll('.names li'), function (li) { return li.textContent; });
+    var n = names.length;
+    if (n < 4) return;
+
     box.classList.add('live');
+    var wheel = document.createElement('div');
+    wheel.className = 'wheel';
+    wheel.setAttribute('aria-hidden', 'true');
+    box.appendChild(wheel);
+
+    var SLOTS = 13;                         // more than can ever be in view at once
+    var spans = [];
+    for (var i = 0; i < SLOTS; i++) { var sp = document.createElement('span'); wheel.appendChild(sp); spans.push(sp); }
+
+    var SPEED = 1 / 3.2;                    // names per second
+    var row, radius, step;
+    function measure() {
+      var h = box.clientHeight;
+      row = h / 6;
+      radius = (h / 2) / Math.sin(80 * Math.PI / 180);
+      step = row / radius;                  // radians between names, so the front of the drum keeps normal spacing
+    }
+    measure();
+    window.addEventListener('resize', measure);
+
+    var offset = 0;
+    var last = null;
+    function frame(t) {
+      if (last !== null) offset += Math.min(t - last, 100) / 1000 * SPEED;
+      last = t;
+      var base = Math.floor(offset);
+      for (var j = 0; j < SLOTS; j++) {
+        var k = base + j - 6;               // which name this slot shows
+        var ang = (k - offset) * step;
+        var sp = spans[j];
+        if (Math.abs(ang) > 1.5) { sp.style.opacity = 0; continue; }
+        var c = Math.cos(ang);
+        sp.textContent = names[((k % n) + n) % n];
+        sp.style.transform = 'translateY(' + (radius * Math.sin(ang)).toFixed(2) + 'px) scaleY(' + c.toFixed(4) + ')';
+        sp.style.opacity = Math.pow(c, 1.6).toFixed(3);
+      }
+      requestAnimationFrame(frame);
+    }
+    document.addEventListener('visibilitychange', function () { last = null; });
+    requestAnimationFrame(frame);
   }
 
   /* ---------- The form ---------- */
