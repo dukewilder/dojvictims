@@ -55,6 +55,8 @@ fieldset{border:0;min-width:0}
 .crest{display:block;text-decoration:none;color:var(--gold)}
 .banner{width:min(100%,var(--art-max,800px),max(330px,calc((100svh - 720px) * 2.4)));margin:0 auto}
 .wordmark{display:block;margin-top:8px;font-family:var(--serif);font-weight:700;font-size:clamp(40px,5.2vw,68px);line-height:1.05;letter-spacing:.18em;text-indent:.18em;text-transform:uppercase;color:var(--gold)}
+/* The name: "doj" in a formal script set into the capitals, the way an engraved lockup sets a small word */
+.scr{display:inline-block;width:1.6619em;height:1.7446em;vertical-align:calc(-0.5764em + .06em + .6em);margin:-.6em .07em -.6em 0;fill:var(--gold-hi);overflow:visible}
 .rule{display:flex;align-items:center;gap:16px;width:min(560px,80%);margin:20px auto 0}
 .rule span{flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
 .rule span:last-child{background:linear-gradient(90deg,var(--gold),transparent)}
