@@ -48,7 +48,10 @@ fieldset{border:0;min-width:0}
 .crest{display:block;text-decoration:none;color:var(--gold)}
 .banner{width:min(100%,800px,max(380px,calc((100svh - 690px) * 2.4)));margin:0 auto}
 .wordmark{display:block;margin-top:2px;font-family:var(--serif);font-weight:700;font-size:clamp(40px,5.6vw,72px);line-height:1.05;letter-spacing:.18em;text-indent:.18em;text-transform:uppercase;color:var(--gold)}
-.rule{height:7px;margin-top:24px;border-top:2px solid var(--gold);border-bottom:1px solid var(--gold)}
+.rule{display:flex;align-items:center;gap:16px;width:min(640px,80%);margin:24px auto 0}
+.rule span{flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
+.rule span:last-child{background:linear-gradient(90deg,var(--gold),transparent)}
+.rule svg{flex:none;width:18px;height:18px;fill:var(--gold)}
 
 /* hero */
 .hero{padding:32px 0 var(--sec);text-align:center}
@@ -168,7 +171,8 @@ footer{padding:56px 0 48px;background:var(--deep);border-top:1px solid var(--lin
   body{font-size:17px}
   .masthead{padding-top:22px}
   .wordmark{font-size:38px;white-space:nowrap;letter-spacing:.12em;text-indent:.12em}
-  .rule{margin-top:22px}
+  .rule{margin-top:20px;width:90%}
+  .rule svg{width:16px;height:16px}
   .hero{padding-top:56px}
   .sigline{margin-top:56px;gap:10px}
   .sigline .x{font-size:30px;margin-bottom:-2px}
