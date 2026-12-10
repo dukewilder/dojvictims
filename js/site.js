@@ -1,10 +1,54 @@
 // DOJ Victims. The rolling list of names and a preview form that checks its answers and sends nothing.
 (function () {
   'use strict';
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- John Hancock's signature ----------
+     img/hancock.png holds the traced signature. Its green channel is the ink, and its red channel is the moment
+     the pen reaches each pixel (0 to 250 across the signing). Each frame shows the ink the pen has reached. */
+  var sig = document.querySelector('.sig');
+  if (sig && sig.getContext) {
+    var sigImg = new Image();
+    sigImg.onload = function () {
+      var w = sigImg.naturalWidth, h = sigImg.naturalHeight;
+      var off = document.createElement('canvas');
+      off.width = w; off.height = h;
+      var octx = off.getContext('2d');
+      octx.drawImage(sigImg, 0, 0);
+      var src = octx.getImageData(0, 0, w, h).data;
+      var ctx = sig.getContext('2d');
+      var out = ctx.createImageData(w, h);
+      var px = out.data;
+      var at = [], when = [], ink = [];
+      for (var i = 0, n = w * h; i < n; i++) {
+        var a = src[i * 4 + 1];
+        if (!a) continue;
+        at.push(i * 4 + 3); when.push(src[i * 4]); ink.push(a);
+        px[i * 4] = 226; px[i * 4 + 1] = 200; px[i * 4 + 2] = 135;
+      }
+      var ms = +sig.dataset.ms || 4800;
+      function paint(level) {
+        for (var k = 0; k < at.length; k++) {
+          var v = level - when[k];
+          px[at[k]] = v >= 1.5 ? ink[k] : v <= 0 ? 0 : ink[k] * v / 1.5;
+        }
+        ctx.putImageData(out, 0, 0);
+      }
+      if (reduce) { paint(260); return; }
+      var start = null;
+      function frame(t) {
+        if (start === null) start = t;
+        var level = (t - start) / ms * 250;
+        paint(level);
+        if (level < 252) requestAnimationFrame(frame);
+      }
+      setTimeout(function () { requestAnimationFrame(frame); }, 250);
+    };
+    sigImg.src = sig.dataset.src;
+  }
 
   /* ---------- The list ---------- */
   var roll = document.querySelector('[data-roll]');
-  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (roll && !reduce) startRoll(roll);
 
   // The names sit on a 3D drum that turns slowly and never stops. Each name is tilted to its angle on the drum,
@@ -59,15 +103,35 @@
     requestAnimationFrame(frame);
   }
 
-  /* ---------- The tally under the list ---------- */
+  /* ---------- The tally under the list ----------
+     Names are counted from the list. Time served adds up, to the second, the time since each person
+     on the list went into custody (data-since on their name). */
   (function () {
     var items = document.querySelectorAll('.names li');
-    var years = 0;
-    Array.prototype.forEach.call(items, function (li) { years += parseFloat(li.dataset.years) || 0; });
     var nEl = document.querySelector('[data-tally="names"]');
-    var yEl = document.querySelector('[data-tally="years"]');
+    var cEl = document.querySelector('[data-tally="served"]');
     if (nEl) nEl.textContent = items.length;
-    if (yEl) yEl.textContent = Math.round(years);
+    var since = [];
+    Array.prototype.forEach.call(items, function (li) {
+      if (li.dataset.since) since.push(new Date(li.dataset.since + 'T12:00:00').getTime());
+    });
+    if (!cEl || !since.length) return;
+    function pad(v) { return (v < 10 ? '0' : '') + v; }
+    function tick() {
+      var now = Date.now(), total = 0;
+      since.forEach(function (t) { if (now > t) total += now - t; });
+      var sec = Math.floor(total / 1000);
+      var days = Math.floor(sec / 86400), years = Math.floor(days / 365);
+      days -= years * 365;
+      var rest = sec % 86400;
+      var h = Math.floor(rest / 3600), m = Math.floor(rest % 3600 / 60), s = rest % 60;
+      cEl.innerHTML = years + '<span class="u">' + (years === 1 ? 'year' : 'years') + '</span>' +
+        days + '<span class="u">' + (days === 1 ? 'day' : 'days') + '</span>' +
+        '<span class="s">' + pad(h) + ':' + pad(m) + ':' + pad(s) + '</span>';
+      cEl.setAttribute('aria-label', years + ' years ' + days + ' days');
+    }
+    tick();
+    setInterval(tick, 1000);
   })();
 
   /* ---------- The form ---------- */
@@ -161,10 +225,40 @@
     });
   }
 
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
+  // Three steps, one on screen at a time. Without JS, all three show and the form still works.
+  var steps = Array.prototype.slice.call(form.querySelectorAll('fieldset.group'));
+  var bar = form.querySelector('.steps');
+  var bars = bar.querySelectorAll('li');
+  var back = form.querySelector('.back'), next = form.querySelector('.next'), send = form.querySelector('.send');
+  var current = 0;
+  form.classList.add('stepped');
+  bar.hidden = false;
+  function show(i, focus) {
+    current = i;
+    steps.forEach(function (st, k) { st.classList.toggle('current', k === i); });
+    Array.prototype.forEach.call(bars, function (li, k) {
+      li.classList.toggle('done', k < i);
+      if (k === i) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current');
+    });
+    back.hidden = i === 0;
+    next.hidden = i === steps.length - 1;
+    send.hidden = i !== steps.length - 1;
+    summary.hidden = true;
+    if (focus) {
+      document.getElementById('submit').scrollIntoView({ block: 'start', behavior: reduce ? 'auto' : 'smooth' });
+      var leg = steps[i].querySelector('legend');
+      leg.setAttribute('tabindex', '-1');
+      leg.focus({ preventScroll: true });
+    }
+  }
+  show(0, false);
+  next.addEventListener('click', function () { if (check(steps[current])) show(current + 1, true); });
+  back.addEventListener('click', function () { show(current - 1, true); });
+
+  function check(scope) {
     var problems = [];
     questions().forEach(function (el) {
+      if (!scope.contains(el)) return;
       var msg = problem(el);
       clearField(wrapperOf(el));
       if (msg) { setField(el, msg); problems.push({ el: el, msg: msg }); }
@@ -187,10 +281,18 @@
       });
       summary.hidden = false;
       summary.focus();
-      return;
+      return false;
     }
-
     summary.hidden = true;
+    return true;
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (current < steps.length - 1) { next.click(); return; }   // Enter on an early step means Continue
+    for (var i = 0; i < steps.length; i++) {
+      if (!check(steps[i])) { if (i !== current) { show(i, false); check(steps[i]); } return; }
+    }
     form.hidden = true;
     sent.hidden = false;
     sent.focus();
@@ -210,6 +312,7 @@
   document.getElementById('sent-back').addEventListener('click', function () {
     sent.hidden = true;
     form.hidden = false;
+    show(0, false);
     document.getElementById('f-name').focus();
   });
 })();
