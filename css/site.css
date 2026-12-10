@@ -44,19 +44,15 @@ fieldset{border:0;min-width:0}
 .skip:focus{top:16px}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
-/* The first screen is one framed document: a fine gold double border with corner blocks, the letterhead,
-   the headline and the signature line, filling the screen. */
-.doc{--frame:20px;position:relative;margin:var(--frame);min-height:calc(100svh - 2 * var(--frame));display:flex;flex-direction:column;justify-content:center;padding:clamp(18px,3.4vh,44px) 0;border:1px solid var(--line);background:radial-gradient(ellipse 70% 58% at 50% 44%,rgba(46,74,140,.26),transparent 72%)}
-.doc::before{content:"";position:absolute;inset:6px;border:1px solid rgba(201,169,97,.2);pointer-events:none}
-.corner{position:absolute;width:15px;height:15px;border:1px solid var(--gold);background:var(--night)}
-.corner::after{content:"";position:absolute;inset:3px;background:var(--gold)}
-.corner.tl{top:-8px;left:-8px}.corner.tr{top:-8px;right:-8px}.corner.bl{bottom:-8px;left:-8px}.corner.br{bottom:-8px;right:-8px}
+/* The first screen: the letterhead and the message. Stacked on phones; side by side on desktop. */
+.doc{position:relative;padding:34px 0 var(--sec);background:radial-gradient(ellipse 80% 60% at 50% 38%,rgba(46,74,140,.22),transparent 70%)}
+.split{display:none}
 .masthead{text-align:center}
 .crest{display:block;text-decoration:none;color:var(--gold)}
 .banner{width:min(100%,var(--art-max,800px),max(330px,calc((100svh - 720px) * 2.4)));margin:0 auto}
 .wordmark{display:block;margin-top:8px;font-family:var(--serif);font-weight:700;font-size:clamp(40px,5.2vw,68px);line-height:1.05;letter-spacing:.18em;text-indent:.18em;text-transform:uppercase;color:var(--gold)}
 /* The name: "doj" in a formal script set into the capitals, the way an engraved lockup sets a small word */
-.scr{display:inline-block;width:1.6619em;height:1.7446em;vertical-align:calc(-0.5764em + .06em + .6em);margin:-.6em .07em -.6em 0;fill:var(--gold-hi);overflow:visible}
+.scr{display:inline-block;width:2.4045em;height:1.6605em;vertical-align:calc(-0.4785em + .04em + .6em);margin:-.6em .1em -.6em 0;fill:var(--gold-hi);overflow:visible}
 .rule{display:flex;align-items:center;gap:16px;width:min(560px,80%);margin:20px auto 0}
 .rule span{flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
 .rule span:last-child{background:linear-gradient(90deg,var(--gold),transparent)}
@@ -181,9 +177,7 @@ footer{padding:48px 0 48px;background:var(--deep);border-top:1px solid var(--lin
 }
 @media (max-width:560px){
   body{font-size:17px}
-  .doc{--frame:10px;padding:26px 0 30px}
-  .corner{width:11px;height:11px}
-  .corner.tl{top:-6px;left:-6px}.corner.tr{top:-6px;right:-6px}.corner.bl{bottom:-6px;left:-6px}.corner.br{bottom:-6px;right:-6px}
+  .doc{padding:26px 0 var(--sec)}
   .banner{width:84%}
   .wordmark{font-size:38px;white-space:nowrap;letter-spacing:.12em;text-indent:.12em}
   .rule{margin-top:20px;width:90%}
@@ -201,10 +195,22 @@ footer{padding:48px 0 48px;background:var(--deep);border-top:1px solid var(--lin
   .reveal{margin-left:15px;padding-left:20px}
 }
 
-@media (min-width:1600px) and (min-height:1000px){:root{--sigw:580px;--art-max:700px}}
 
 /* Desktop: the list and the form use the width in two columns each. No boxes. */
 @media (min-width:1100px){
+  .doc{display:grid;grid-template-columns:minmax(0,1fr) 1px minmax(0,1fr);column-gap:clamp(48px,5vw,88px);align-items:center;max-width:1560px;min-height:100svh;margin:0 auto;padding:48px clamp(48px,4vw,80px);background:radial-gradient(ellipse 60% 75% at 26% 50%,rgba(46,74,140,.24),rgba(46,74,140,.08) 45%,transparent 75%)}
+  .doc .wrap{max-width:none;padding:0}
+  .split{display:block;align-self:stretch;margin:12vh 0;background:linear-gradient(transparent,var(--gold) 25%,var(--gold) 75%,transparent);opacity:.55}
+  .banner{width:100%;max-width:700px}
+  .wordmark{font-size:clamp(48px,3.9vw,72px);margin-top:10px;white-space:nowrap}
+  .rule{width:80%;margin-top:22px}
+  .hero{padding:0}
+  :root{--sigw:min(560px, 36vw)}
+  .hero h1{max-width:none;font-size:clamp(56px,4.6vw,88px)}
+  .sigline{margin-top:64px}
+  .promise{font-size:clamp(28px,2.5vw,38px)}
+  .actions{margin-top:34px}
+  .actions .btn{min-height:60px;padding:0 38px;font-size:18px}
   .band .wrap{display:grid;grid-template-columns:minmax(0,.85fr) 1px minmax(0,1.15fr);grid-template-areas:"head vr roll" "tally vr roll";column-gap:72px;align-items:center;max-width:1160px}
   .band .head{grid-area:head;align-self:end;max-width:none;margin:0;text-align:left}
   .band .lede{text-wrap:pretty}
