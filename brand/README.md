@@ -10,11 +10,11 @@ Every SVG is fully outlined, so it needs no fonts installed.
 
 | Folder | What's in it |
 |---|---|
-| `logo/` | Lockup on navy, plus gold and navy versions on transparent backgrounds. Wordmark in gold, navy, ivory and dark gold (SVG and PNG). The scales in gold and navy (SVG) and on transparent (PNG). The John Hancock signature in gold. |
-| `social/` | Share image 1200×630, X header 1500×500, Facebook cover 1640×624, LinkedIn banner 1584×396, YouTube banner 2560×1440 (content sits inside YouTube's 1546×423 safe area), square post 1080×1080, story 1080×1920 |
+| `logo/` | Lockup on navy, plus gold and navy versions on transparent backgrounds. Wordmark in gold, navy, ivory and dark gold (SVG and PNG). The scales in gold and navy (SVG) and on transparent (PNG). John Hancock's signature in gold (1604×460, transparent). |
+| `social/` | Share image 1200×630, X header 1500×500, Facebook cover 1640×624, LinkedIn banner 1584×396, YouTube banner 2560×1440, square post 1080×1080, story 1080×1920. Each banner keeps clear of the spot where the profile picture overlaps it; the Facebook cover stays inside the strip phones show, and the YouTube banner inside its 1546×423 safe area. |
 | `avatar/` | Lady Justice profile picture (the main one) and a scales alternative, 1000×1000, safe for circle crops |
 | `icons/` | The scales as favicon.ico (16, 32, 48), icon.svg, apple-touch-icon 180, and 192 and 512 app icons |
-| top level | Lady Justice art in gold and in navy at full strength, plus the original engraving. `brand-sheet.png` is a one-page overview to share. |
+| top level | Lady Justice art in gold and in navy at full strength (2907×1239, transparent). `brand-sheet.png` is a one-page overview to share. |
 
 ## Colors
 
