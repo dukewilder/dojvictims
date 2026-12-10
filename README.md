@@ -17,7 +17,7 @@ The `brand` folder holds the full brand pack (lockups, wordmarks, the scales mar
 
 ## Project notes
 
-`NOTES.md` has the full record: the page section by section, the brand system, every design decision with the options turned down, content caveats, open items and how to rebuild the brand files.
+`NOTES.md` covers the page section by section, the brand system, every design decision with the options turned down, content caveats, open items and how to rebuild the brand files.
 
 ## Type
 
