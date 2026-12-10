@@ -13,7 +13,7 @@ DOJ Victims is an independent citizen project. It keeps a public list of America
 
 ## Brand files
 
-The `brand` folder holds the seal in navy, gold, and white as SVG, 2000 px PNGs of the navy and gold seals, the scales alone, and a simplified mark for small sizes. The seal's lettering is set in Old Standard.
+The `brand` folder holds the Lady Justice engraving as transparent PNGs in gold and navy, and the scales alone as SVG in gold and navy. The icons are the gold scales on navy.
 
 ## Type
 
