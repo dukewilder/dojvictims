@@ -73,7 +73,8 @@
     var row, radius, step;
     function measure() {
       var h = box.clientHeight;
-      row = h / 6;
+      var rows = parseFloat(getComputedStyle(box).getPropertyValue('--rows')) || 6;
+      row = h / rows;
       radius = (h / 2) / Math.sin(80 * Math.PI / 180);
       step = row / radius;                  // radians between names, so the front of the drum keeps normal spacing
       wheel.style.setProperty('--persp', (radius * 1.8).toFixed(0) + 'px');

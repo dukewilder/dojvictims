@@ -79,7 +79,7 @@ h2{font-family:var(--serif);font-weight:700;font-size:clamp(40px,5vw,60px);line-
 /* the list: gold names on a slowly turning wheel. Static and stacked without JS or with reduced motion. */
 .roll{text-align:center}
 .names li{font-family:var(--serif);font-weight:700;font-size:clamp(30px,4.2vw,50px);line-height:1.15;color:var(--gold-hi);padding:.16em 0;text-wrap:balance}
-.roll.live{--row:clamp(56px,7vw,84px);position:relative;height:calc(var(--row) * 6);overflow:hidden;-webkit-mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent)}
+.roll.live{--row:clamp(56px,7vw,84px);position:relative;height:calc(var(--row) * var(--rows, 6));overflow:hidden;-webkit-mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent)}
 .roll.live .names{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .wheel{position:absolute;inset:0;perspective:var(--persp,1400px)}
 .wheel span{position:absolute;backface-visibility:hidden;left:0;right:0;top:50%;height:var(--row);margin-top:calc(var(--row) / -2);display:flex;align-items:center;justify-content:center;padding:0 8px;white-space:nowrap;font-family:var(--serif);font-weight:700;font-size:clamp(30px,4.2vw,50px);line-height:1;color:var(--gold-hi);will-change:transform,opacity}
@@ -185,4 +185,26 @@ footer{padding:56px 0 48px;background:var(--deep);border-top:1px solid var(--lin
   .clock dd{white-space:normal}
   .step-nav .back{padding:0 22px}
   .reveal{margin-left:15px;padding-left:20px}
+}
+
+/* Desktop: the letterhead on top, then two columns. The words on the left, the list turning on the right. */
+@media (min-width:1100px){
+  .masthead{padding-top:28px}
+  .banner{width:min(100%,600px,max(380px,calc((100svh - 540px) * 1.7)))}
+  .wordmark{font-size:58px;margin-top:6px}
+  .rule{width:min(520px,60%);margin-top:16px}
+  .top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:64px;align-items:center;max-width:1200px;margin:0 auto;padding:32px 40px var(--sec)}
+  .top .wrap{max-width:none;padding:0}
+  .top .hero{padding:0}
+  .top .hero h1{font-size:clamp(56px,4.4vw,72px)}
+  .top .hero .ghost{display:none}
+  .top .band{padding:18px 40px 18px;border:1px solid var(--line);border-top:3px solid var(--gold)}
+  .top .band .head{margin-bottom:0}
+  .top .band h2{font-size:36px}
+  .top .band .lede{margin-top:8px;font-size:16px;line-height:1.5}
+  .top .roll.live{--row:42px;--rows:6}
+  .top .names li,.top .wheel span{font-size:31px}
+  .top .tally{margin-top:4px;gap:40px;flex-wrap:nowrap}
+  .top .tally dd{font-size:32px}
+  .top .tally dt{margin-top:4px;font-size:14.5px}
 }
