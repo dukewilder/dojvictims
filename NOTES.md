@@ -33,7 +33,7 @@ There is no merch, no podcast, no blog and no history section. Keep it that way 
 - GitHub Pages serves the `gh-pages` branch, so every change goes to both branches:
   `git push origin main && git push origin main:gh-pages`
 - Pages takes about a minute to update. Check with curl before calling a change live.
-- The stylesheet and script are cache-busted with a query string in `index.html`. Bump the number on every change to that file. Current versions are `css/site.css?v=24` and `js/site.js?v=13`.
+- The stylesheet and script are cache-busted with a query string in `index.html`. Bump the number on every change to that file. Current versions are `css/site.css?v=25` and `js/site.js?v=14`.
 - `.nojekyll` stops GitHub from running Jekyll over the files.
 - Link previews (iMessage, X, Slack, Facebook) cache the share image. A new `img/og.png` can take a while to show where the link was already shared. X's card validator or a fresh paste of the link forces a refresh.
 - Local testing uses `python3 -m http.server 8805` in the repo folder and Playwright screenshots (`tools/shot.py url out width height [full]`).
@@ -90,6 +90,8 @@ The form runs in three steps with a progress bar of three segments above it.
 1. **The person charged.** Full name, case number (optional, with an example), whether they are in prison now (a Yes reveals an optional federal inmate number), sentence, restitution owed, what the DOJ charged them with, whether they have applied for clemency, their lawyer's contact details, and groups that have spoken up for them.
 2. **Your contact details.** Whether this is your own case (a No reveals "Your full name"), email address and phone number (optional).
 3. **Privacy.** Whether their name can go on the public list (No keeps it private but still shares the case with the White House), and a consent checkbox.
+
+Just above the Continue button a step counter repeats the progress, with three short bars, "Step 1 of 3" and the next step's name on the right ("Next: Your contact details", then "Next: Privacy", then "Last step"). It was added on 10 December so people can follow along without scrolling back to the bar at the top. On phones the three short bars are hidden so the line fits on one row down to 320px wide. Screen readers skip it because the top bar already announces the current step.
 
 Continue checks the current step before moving on. Enter acts as Continue. Errors show beside each field and in a summary box at the top that takes focus. Sending shows the "Preview only" panel with a link back to the form. On desktop the heading and lede sit on the left and the form on the right.
 

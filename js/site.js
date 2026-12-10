@@ -238,8 +238,11 @@
   var bars = bar.querySelectorAll('li');
   var back = form.querySelector('.back'), next = form.querySelector('.next'), send = form.querySelector('.send');
   var current = 0;
+  var count = form.querySelector('.step-count');
+  var pips = count.querySelectorAll('i'), countNow = count.querySelector('.now'), countUp = count.querySelector('.up');
   form.classList.add('stepped');
   bar.hidden = false;
+  count.hidden = false;
   function show(i, focus) {
     current = i;
     steps.forEach(function (st, k) { st.classList.toggle('current', k === i); });
@@ -247,6 +250,9 @@
       li.classList.toggle('done', k < i);
       if (k === i) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current');
     });
+    Array.prototype.forEach.call(pips, function (p, k) { p.classList.toggle('on', k <= i); });
+    countNow.textContent = 'Step ' + (i + 1) + ' of ' + steps.length;
+    countUp.textContent = i < steps.length - 1 ? 'Next: ' + bars[i + 1].textContent : 'Last step';
     back.hidden = i === 0;
     next.hidden = i === steps.length - 1;
     send.hidden = i !== steps.length - 1;
