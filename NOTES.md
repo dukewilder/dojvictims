@@ -33,7 +33,7 @@ There is no merch, no podcast, no blog and no history section. Keep it that way 
 - GitHub Pages serves the `gh-pages` branch, so every change goes to both branches:
   `git push origin main && git push origin main:gh-pages`
 - Pages takes about a minute to update. Check with curl before calling a change live.
-- The stylesheet and script are cache-busted with a query string in `index.html`. Bump the number on every change to that file. Current versions are `css/site.css?v=26` and `js/site.js?v=14`.
+- The stylesheet and script are cache-busted with a query string in `index.html`. Bump the number on every change to that file. Current versions are `css/site.css?v=27` and `js/site.js?v=14`.
 - `.nojekyll` stops GitHub from running Jekyll over the files.
 - Link previews (iMessage, X, Slack, Facebook) cache the share image. A new `img/og.png` can take a while to show where the link was already shared. X's card validator or a fresh paste of the link forces a refresh.
 - Local testing uses `python3 -m http.server 8805` in the repo folder and Playwright screenshots (`tools/shot.py url out width height [full]`).
@@ -58,6 +58,8 @@ There is no merch, no podcast, no blog and no history section. Keep it that way 
 ### Header and hero
 
 On phones the header stacks. Lady Justice on her plinth comes first, then the wordmark, then the hero.
+
+Lady Justice, the plinth and the wordmark are one unit (`.figure`) that scales as a whole. The wordmark sits inside the figure and is sized in container units, `font-size:11.34cqw` with `margin-top:8cqw`, so at every screen size the name's ink is 85.7% of Lady Justice's width and starts 4.4% of her width below the plinth. Those numbers come from a screenshot Dylan approved on 10 December, and measurements at eight screen sizes from 320 to 2560 wide all hold them. Before that, the name had its own pixel sizes at each breakpoint, so the lady and the name grew and shrank separately.
 
 At 1100px and wider the header fills the screen (`min-height:100svh`, capped at 1560px wide) and splits into two halves with a thin vertical gold rule between them that fades out at both ends. The left half holds Lady Justice, the plinth and the wordmark. The right half holds the message. There is no frame or box around either half.
 
@@ -164,6 +166,8 @@ Each entry says what was decided, what was tried and turned down, and why. Most 
 
 ### 10 December 2026
 
+- **Lady Justice and the name locked together.** Dylan didn't like the art and the name resizing separately (the lady got bigger while the words got smaller at some widths). The name now scales with her everywhere, at the proportions above. The brand lockups, square post, story and brand sheet were redrawn at the same proportions (name 86.1% of the art box, 4.4% gap). The four wide banners (X, Facebook, LinkedIn, YouTube) set the name beside her and were left alone.
+- **Counter fits the smallest phones.** At 320px wide the time-served counter ran off the right edge. Its numbers now shrink to fit (`min(48px,12.5vw)`) under 560px.
 - **One gold everywhere.** See "Colors". The counter, the turning names, the signature, the X, the promise line, the outline button text, the progress bar and the selected form answers all moved to `#C9A961`, along with the "Doj" script on the site and in every brand file.
 - **"Doj" color matched to VICTIMS.** Dylan saw the lighter gold on the script as a mismatch.
 - **Capital J explored and not adopted.** Great Vibes' own capital J is a tall swash that drops well below the line, makes the script about 30% wider and crashes into the V. It can read as a T or an I, so "DoJ" read worse than "Doj". All capitals "DOJ" in script turned into a blob. Ten other script fonts were tried for the J alone (Pinyon Script, Allura, Alex Brush, Parisienne, Italianno, Petit Formal Script, Rouge Script, Tangerine, Mrs Saint Delafield, Monsieur La Doulaise). Parisienne was the one that read as a J at a glance, stayed about as tall as the D and kept its loop under the letter. It was recommended as an option because "DoJ" mirrors the agency's own abbreviation. Dylan has not chosen it. Mock-up in `tools/test-capital-j.html`.
@@ -240,7 +244,7 @@ The tools were written for the Claude workspace and use absolute paths (`/home/c
 | Tool | Builds |
 |---|---|
 | `tools/wordmark.py` | The four wordmark SVGs in `brand/logo/`, outlined from the fonts. Colors are set in its list near the bottom. |
-| `tools/build_brand_assets.py` | The lockups, the wordmark PNGs, the Lady Justice avatar and the social banners. Needs `tools/D-path.txt`. Skips the share image. |
+| `tools/build_brand_assets.py` | The lockups, the wordmark PNGs, the Lady Justice avatar and the social banners. Run it from inside `tools/`. Needs `tools/D-path.txt`. Skips the share image. Set `ONLY=lockup,square,story` (any part of the file names) to rebuild just those. |
 | `tools/og.html` | The share image template. Render at 1200×630 and save to both `brand/social/og-1200x630.png` and `img/og.png`. |
 | `tools/brand-sheet.html` | The brand sheet. Render at 1920×1200 to `brand/brand-sheet.png`. |
 | `tools/scalesvec.py` | Traces `brand/logo/scales-gold-transparent.png` into the scales SVGs. |
