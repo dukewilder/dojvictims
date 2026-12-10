@@ -130,8 +130,14 @@
         '<span class="s">' + pad(h) + ':' + pad(m) + ':' + pad(s) + '</span>';
       cEl.setAttribute('aria-label', years + ' years ' + days + ' days');
     }
-    tick();
-    setInterval(tick, 1000);
+    // The total grows by one second per person serving, every second, so with 12 people serving it
+    // climbs 12 seconds a second. Redraw on every frame so each of those seconds shows.
+    var shown = -1;
+    (function loop() {
+      var sec = Math.floor(since.reduce(function (a, t) { return a + Math.max(0, Date.now() - t); }, 0) / 1000);
+      if (sec !== shown) { shown = sec; tick(); }
+      requestAnimationFrame(loop);
+    })();
   })();
 
   /* ---------- The form ---------- */

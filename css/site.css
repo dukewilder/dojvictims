@@ -47,8 +47,7 @@ fieldset{border:0;min-width:0}
 .masthead{padding-top:32px;text-align:center}
 .crest{display:block;text-decoration:none;color:var(--gold)}
 .banner{width:min(100%,800px,max(380px,calc((100svh - 690px) * 2.4)));margin:0 auto}
-.wordmark{display:flex;align-items:center;justify-content:center;gap:28px;margin-top:2px;font-family:var(--serif);font-weight:700;font-size:clamp(40px,5.6vw,72px);line-height:1.05;letter-spacing:.18em;text-indent:.18em;text-transform:uppercase;color:var(--gold)}
-.wordmark::before,.wordmark::after{content:"";flex:0 1 120px;height:1.5px;background:var(--gold)}
+.wordmark{display:block;margin-top:2px;font-family:var(--serif);font-weight:700;font-size:clamp(40px,5.6vw,72px);line-height:1.05;letter-spacing:.18em;text-indent:.18em;text-transform:uppercase;color:var(--gold)}
 .rule{height:7px;margin-top:24px;border-top:2px solid var(--gold);border-bottom:1px solid var(--gold)}
 
 /* hero */
@@ -169,7 +168,6 @@ footer{padding:56px 0 48px;background:var(--deep);border-top:1px solid var(--lin
   body{font-size:17px}
   .masthead{padding-top:22px}
   .wordmark{font-size:38px;white-space:nowrap;letter-spacing:.12em;text-indent:.12em}
-  .wordmark::before,.wordmark::after{display:none}
   .rule{margin-top:22px}
   .hero{padding-top:56px}
   .sigline{margin-top:56px;gap:10px}
