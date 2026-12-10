@@ -47,7 +47,7 @@ fieldset{border:0;min-width:0}
 .masthead{padding-top:32px;text-align:center}
 .crest{display:block;text-decoration:none;color:var(--gold)}
 .banner{width:min(100%,800px,max(380px,calc((100svh - 690px) * 2.4)));margin:0 auto}
-.wordmark{display:block;margin-top:2px;font-family:var(--serif);font-weight:700;font-size:clamp(40px,5.6vw,72px);line-height:1.05;letter-spacing:.18em;text-indent:.18em;text-transform:uppercase;color:var(--gold)}
+.wordmark{display:block;margin-top:8px;font-family:var(--serif);font-weight:700;font-size:clamp(40px,5.6vw,72px);line-height:1.05;letter-spacing:.18em;text-indent:.18em;text-transform:uppercase;color:var(--gold)}
 .rule{display:flex;align-items:center;gap:16px;width:min(640px,80%);margin:24px auto 0}
 .rule span{flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold))}
 .rule span:last-child{background:linear-gradient(90deg,var(--gold),transparent)}
@@ -60,7 +60,7 @@ fieldset{border:0;min-width:0}
 .sigline .x{font-family:var(--serif);font-weight:700;font-size:40px;line-height:1;margin-bottom:-3px;color:var(--gold-hi)}
 .sigline .line{position:relative;flex:1;border-bottom:1.5px solid var(--gold)}
 .sig{position:absolute;left:-6%;bottom:0;width:104%;height:auto;transform:translateY(50.0%);pointer-events:none}
-.promise{margin-top:calc(min(480px, 86vw) * .135 + 10px);font-family:var(--serif);font-style:italic;font-weight:500;font-size:clamp(25px,3vw,36px);line-height:1.2;color:var(--gold-hi)}
+.promise{margin-top:calc(min(480px, 86vw) * .135 + 18px);font-family:var(--serif);font-style:italic;font-weight:500;font-size:clamp(25px,3vw,36px);line-height:1.2;color:var(--gold-hi)}
 .actions{display:flex;justify-content:center;flex-wrap:wrap;gap:14px;margin-top:28px}
 
 /* buttons */
@@ -169,14 +169,16 @@ footer{padding:56px 0 48px;background:var(--deep);border-top:1px solid var(--lin
 }
 @media (max-width:560px){
   body{font-size:17px}
-  .masthead{padding-top:22px}
+  .masthead{padding-top:26px}
+  .banner{width:84%}
   .wordmark{font-size:38px;white-space:nowrap;letter-spacing:.12em;text-indent:.12em}
   .rule{margin-top:20px;width:90%}
   .rule svg{width:16px;height:16px}
-  .hero{padding-top:56px}
+  .hero{padding-top:36px}
   .sigline{margin-top:56px;gap:10px}
   .sigline .x{font-size:30px;margin-bottom:-2px}
-  .actions .btn{width:100%}
+  .actions{gap:12px}
+  .actions .btn{flex:1;padding:0 10px;font-size:16px}
   .group > legend{font-size:28px}
   .steps li{font-size:13px}
   .tally{flex-direction:column;align-items:center;row-gap:30px}
