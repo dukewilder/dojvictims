@@ -15,9 +15,8 @@
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
-<link rel="preload" href="fonts/CormorantGaramond-SemiBold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="fonts/OldStandardTT-Bold.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" href="img/banner.webp" as="image" type="image/webp" imagesrcset="img/banner-900.webp 900w, img/banner.webp 1600w" imagesizes="(max-width: 1100px) 100vw, 1040px">
+<link rel="preload" href="fonts/CormorantGaramond-Bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/banner.webp" as="image" type="image/webp" imagesrcset="img/banner-900.webp 900w, img/banner.webp 1600w" imagesizes="(max-width: 1100px) 100vw, 1000px">
 <link rel="preload" href="fonts/LibreFranklin-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="css/site.css">
 </head>
@@ -27,15 +26,9 @@
 <header class="masthead">
   <div class="wrap">
     <a class="crest" href="./" aria-label="DOJ Victims home">
-      <img class="banner" src="img/banner.webp" srcset="img/banner-900.webp 900w, img/banner.webp 1600w" sizes="(max-width: 1100px) 100vw, 1040px" alt="Lady Justice holding the scales" width="1600" height="666" fetchpriority="high">
+      <img class="banner" src="img/banner.webp" srcset="img/banner-900.webp 900w, img/banner.webp 1600w" sizes="(max-width: 1100px) 100vw, 1000px" alt="" width="1600" height="666" fetchpriority="high">
       <span class="wordmark">DOJ Victims</span>
     </a>
-    <nav aria-label="Main">
-      <ul class="nav">
-        <li><a href="#list">The List</a></li>
-        <li><a href="#submit">Get on the List</a></li>
-      </ul>
-    </nav>
     <div class="rule" aria-hidden="true"></div>
   </div>
 </header>
@@ -44,166 +37,164 @@
   <section class="hero">
     <div class="wrap">
       <h1>Targeted by their own government.</h1>
-      <div class="sigline" aria-hidden="true"><span class="x">&times;</span><span class="line"></span></div>
+      <div class="sigline" aria-hidden="true"><span class="x">X</span><span class="line"></span></div>
       <p class="promise">One signature brings them home.</p>
       <div class="actions">
-        <a class="btn" href="#list">See the list</a>
-        <a class="btn ghost" href="#submit">Get on the list</a>
+        <a class="btn" href="#submit">Get on the list</a>
+        <a class="btn ghost" href="#list">See the list</a>
       </div>
     </div>
   </section>
 
-  <section class="band" id="list">
+  <section class="band" id="list" aria-labelledby="list-h">
     <div class="wrap">
       <div class="head">
-        <h2>The List</h2>
+        <h2 id="list-h">The List</h2>
         <p class="lede">The Justice Department piled charges on these Americans and locked them up to send a message. A pardon from the President ends it.</p>
       </div>
 
-      <div class="sheet">
-        <details class="entry">
-          <summary>
-            <span class="num">1</span>
-            <span class="who"><span class="name">Ian Freeman</span><span class="court">District of New Hampshire</span></span>
-            <span class="term">8 years</span>
-            <span class="status">In federal custody</span>
-            <span class="toggle" aria-hidden="true"></span>
-          </summary>
-          <dl class="detail">
-            <div><dt>Case number</dt><dd>1:21-cr-00041</dd></div>
-            <div><dt>In prison now</dt><dd>Yes</dd></div>
-            <div><dt>Sentence</dt><dd>8 years in federal prison</dd></div>
-            <div><dt>Restitution owed</dt><dd>$3,502,708.69</dd></div>
-            <div><dt>Applied for clemency</dt><dd class="tbc">To be confirmed</dd></div>
-            <div><dt>Groups helping</dt><dd class="tbc">To be confirmed</dd></div>
-            <div class="full"><dt>What the DOJ charged</dt><dd>Ian Freeman hosted a talk radio show in Keene, New Hampshire, and sold bitcoin through kiosks and online. A jury convicted him in December 2022 of operating an unlicensed money transmitting business, conspiracy to launder money, and tax evasion. The trial judge threw out a money laundering count after the verdict and sentenced him in October 2023.</dd></div>
-          </dl>
-        </details>
-
-        <details class="entry">
-          <summary>
-            <span class="num">2</span>
-            <span class="who"><span class="name">Keonne Rodriguez</span><span class="court">Southern District of New York</span></span>
-            <span class="term">5 years</span>
-            <span class="status">In federal custody</span>
-            <span class="toggle" aria-hidden="true"></span>
-          </summary>
-          <dl class="detail">
-            <div><dt>Case number</dt><dd>1:24-cr-00082</dd></div>
-            <div><dt>In prison now</dt><dd>Yes</dd></div>
-            <div><dt>Sentence</dt><dd>5 years in federal prison and a $250,000 fine</dd></div>
-            <div><dt>Restitution owed</dt><dd class="tbc">To be confirmed</dd></div>
-            <div><dt>Applied for clemency</dt><dd class="tbc">To be confirmed</dd></div>
-            <div><dt>Groups helping</dt><dd>Bitcoin Policy Institute</dd></div>
-            <div class="full"><dt>What the DOJ charged</dt><dd>Keonne Rodriguez co-founded Samourai Wallet, a bitcoin privacy app that never held its users&rsquo; money. Federal agents arrested him in April 2024. He pleaded guilty in July 2025 to conspiracy to operate an unlicensed money transmitting business and was sentenced that November.</dd></div>
-          </dl>
-        </details>
-
-        <details class="entry">
-          <summary>
-            <span class="num">3</span>
-            <span class="who"><span class="name">William Lonergan Hill</span><span class="court">Southern District of New York</span></span>
-            <span class="term">4 years</span>
-            <span class="status">In federal custody</span>
-            <span class="toggle" aria-hidden="true"></span>
-          </summary>
-          <dl class="detail">
-            <div><dt>Case number</dt><dd>1:24-cr-00082</dd></div>
-            <div><dt>In prison now</dt><dd>Yes</dd></div>
-            <div><dt>Sentence</dt><dd>4 years in federal prison and a $250,000 fine</dd></div>
-            <div><dt>Restitution owed</dt><dd class="tbc">To be confirmed</dd></div>
-            <div><dt>Applied for clemency</dt><dd class="tbc">To be confirmed</dd></div>
-            <div><dt>Groups helping</dt><dd>Bitcoin Policy Institute</dd></div>
-            <div class="full"><dt>What the DOJ charged</dt><dd>William Lonergan Hill co-founded Samourai Wallet and served as its chief technology officer. He pleaded guilty in July 2025 to the same conspiracy charge as Keonne Rodriguez and was sentenced that November.</dd></div>
-          </dl>
-        </details>
-
-        <div class="entry blank"><span class="num">4</span><span class="open">Name to be added</span></div>
-        <div class="entry blank"><span class="num">5</span><span class="open">Name to be added</span></div>
-        <div class="entry blank"><span class="num">6</span><span class="open">Name to be added</span></div>
+      <div class="roll" data-roll>
+        <ul class="names" aria-label="Names on the list">
+          <li>Ian Freeman</li>
+          <li>Keonne Rodriguez</li>
+          <li>William Lonergan Hill</li>
+        </ul>
       </div>
+      <button class="roll-toggle" type="button" hidden aria-pressed="false">Pause</button>
 
       <p class="after">The list is open. If the DOJ did this to you or someone in your family, <a href="#submit">add the case</a>.</p>
     </div>
   </section>
 
-  <section class="plain" id="submit">
-    <div class="wrap">
+  <section class="plain" id="submit" aria-labelledby="submit-h">
+    <div class="wrap narrow">
       <div class="head">
-        <h2>Get on the List</h2>
-        <p class="lede">Did the DOJ do this to you or someone in your family? Fill out the form. We put the case in front of the people who can end it.</p>
+        <h2 id="submit-h">Get on the List</h2>
+        <p class="lede">Did the DOJ do this to you or someone in your family? Tell us about the case. We put it in front of the people who can end it.</p>
       </div>
 
-      <div class="intake">
-        <form id="case-form" novalidate>
-          <div class="f full">
-            <label for="f-name">Name</label>
-            <input id="f-name" name="name" type="text" autocomplete="name" required>
-          </div>
-          <div class="f">
-            <label for="f-case">Case number</label>
-            <input id="f-case" name="case_number" type="text" required>
-          </div>
-          <div class="f">
-            <label for="f-inc">In prison now?</label>
-            <select id="f-inc" name="currently_incarcerated" required>
-              <option value="" selected disabled>Choose one</option>
-              <option>Yes</option>
-              <option>No</option>
-            </select>
-          </div>
-          <div class="f">
-            <label for="f-sentence">Sentence</label>
-            <input id="f-sentence" name="sentence" type="text">
-          </div>
-          <div class="f">
-            <label for="f-rest">Restitution owed</label>
-            <input id="f-rest" name="restitution_owed" type="text">
-          </div>
-          <div class="f full">
-            <label for="f-summary">What were you charged with?</label>
-            <textarea id="f-summary" name="summary_of_allegations" rows="5" required></textarea>
-          </div>
-          <div class="f full">
-            <label for="f-attorney">Your lawyer&rsquo;s contact info</label>
-            <input id="f-attorney" name="attorney_contact" type="text">
-          </div>
-          <div class="f full">
-            <label for="f-orgs">Groups that have helped you</label>
-            <input id="f-orgs" name="organizations" type="text">
-          </div>
-          <div class="f">
-            <label for="f-clem">Have you applied for clemency?</label>
-            <select id="f-clem" name="clemency_application_submitted" required>
-              <option value="" selected disabled>Choose one</option>
-              <option>Yes</option>
-              <option>No</option>
-            </select>
-          </div>
-          <div class="f">
-            <label for="f-public">Can we list this case publicly?</label>
-            <select id="f-public" name="public_listing" required>
-              <option value="" selected disabled>Choose one</option>
-              <option>Yes, list it publicly</option>
-              <option>No, keep it private</option>
-            </select>
-          </div>
-          <div class="f full">
-            <label for="f-email">Your email</label>
-            <input id="f-email" name="email" type="email" autocomplete="email" required>
-          </div>
-          <div class="f full submit-row">
-            <button class="btn" type="submit">Send my case</button>
-            <p class="notice" id="form-notice" role="status" aria-live="polite"></p>
-          </div>
-        </form>
+      <div class="error-summary" id="error-summary" tabindex="-1" role="alert" hidden>
+        <h3>Fix these before you send the case</h3>
+        <ul id="error-list"></ul>
+      </div>
 
-        <aside class="privacy" id="privacy" aria-labelledby="privacy-h">
-          <h3 id="privacy-h">Privacy</h3>
-          <p>We never share your information publicly without your consent.</p>
-          <p>We share cases with the White House and with advocacy groups that agree to keep them private.</p>
-          <p>To keep your case off the public list, choose &ldquo;No, keep it private&rdquo; on the form.</p>
-        </aside>
+      <form id="case-form" novalidate>
+        <fieldset class="group">
+          <legend>The person charged</legend>
+
+          <div class="field" data-field="name">
+            <label for="f-name">Full name</label>
+            <p class="error" id="f-name-error" hidden></p>
+            <input id="f-name" name="name" type="text" autocomplete="off" spellcheck="false" required data-msg="Enter the full name of the person charged">
+          </div>
+
+          <div class="field" data-field="case_number">
+            <label for="f-case">Case number <span class="opt">(optional)</span></label>
+            <p class="hint" id="f-case-hint">It&rsquo;s on the court papers, for example 1:24-cr-00082. Leave it blank if you don&rsquo;t know it.</p>
+            <input id="f-case" name="case_number" type="text" autocomplete="off" spellcheck="false" aria-describedby="f-case-hint">
+          </div>
+
+          <fieldset class="field choice" data-field="currently_incarcerated">
+            <legend>Are they in prison now?</legend>
+            <p class="error" id="f-inc-error" hidden></p>
+            <div class="radios inline">
+              <label class="radio"><input type="radio" name="currently_incarcerated" value="Yes" required data-msg="Select whether they are in prison now"><span>Yes</span></label>
+              <label class="radio"><input type="radio" name="currently_incarcerated" value="No"><span>No</span></label>
+            </div>
+          </fieldset>
+
+          <div class="field" data-field="sentence">
+            <label for="f-sentence">Sentence <span class="opt">(optional)</span></label>
+            <p class="hint" id="f-sentence-hint">For example, 5 years in federal prison</p>
+            <input id="f-sentence" name="sentence" type="text" autocomplete="off" aria-describedby="f-sentence-hint">
+          </div>
+
+          <div class="field" data-field="restitution_owed">
+            <label for="f-rest">Restitution owed <span class="opt">(optional)</span></label>
+            <p class="hint" id="f-rest-hint">Leave it blank if there is none.</p>
+            <div class="money"><span class="prefix" aria-hidden="true">$</span><input id="f-rest" name="restitution_owed" type="text" inputmode="decimal" autocomplete="off" aria-describedby="f-rest-hint"></div>
+          </div>
+
+          <div class="field" data-field="summary_of_allegations">
+            <label for="f-summary">What did the DOJ charge them with?</label>
+            <p class="hint" id="f-summary-hint">A few sentences in plain words is enough.</p>
+            <p class="error" id="f-summary-error" hidden></p>
+            <textarea id="f-summary" name="summary_of_allegations" rows="5" required aria-describedby="f-summary-hint" data-msg="Tell us what the DOJ charged them with"></textarea>
+          </div>
+
+          <fieldset class="field choice" data-field="clemency_application_submitted">
+            <legend>Have they applied for clemency?</legend>
+            <p class="error" id="f-clem-error" hidden></p>
+            <div class="radios inline">
+              <label class="radio"><input type="radio" name="clemency_application_submitted" value="Yes" required data-msg="Select whether they have applied for clemency"><span>Yes</span></label>
+              <label class="radio"><input type="radio" name="clemency_application_submitted" value="No"><span>No</span></label>
+            </div>
+          </fieldset>
+
+          <div class="field" data-field="attorney_contact">
+            <label for="f-attorney">Their lawyer&rsquo;s name and contact details <span class="opt">(optional)</span></label>
+            <p class="hint" id="f-attorney-hint">A phone number or email address</p>
+            <input id="f-attorney" name="attorney_contact" type="text" autocomplete="off" aria-describedby="f-attorney-hint">
+          </div>
+
+          <div class="field" data-field="organizations">
+            <label for="f-orgs">Groups that have spoken up for them <span class="opt">(optional)</span></label>
+            <p class="hint" id="f-orgs-hint">Advocacy groups, legal defense funds or anyone else who has backed the case</p>
+            <input id="f-orgs" name="organizations" type="text" autocomplete="off" aria-describedby="f-orgs-hint">
+          </div>
+        </fieldset>
+
+        <fieldset class="group">
+          <legend>Your contact details</legend>
+
+          <fieldset class="field choice" data-field="submitter">
+            <legend>Is this your own case?</legend>
+            <p class="error" id="f-who-error" hidden></p>
+            <div class="radios">
+              <label class="radio"><input type="radio" name="submitter" value="self" required data-msg="Select whether this is your own case"><span>Yes, it&rsquo;s my case</span></label>
+              <label class="radio"><input type="radio" name="submitter" value="other" aria-controls="your-name"><span>No, I&rsquo;m family or a friend</span></label>
+            </div>
+            <div class="field reveal" id="your-name" data-field="your_name" hidden>
+              <label for="f-your-name">Your full name</label>
+              <p class="error" id="f-your-name-error" hidden></p>
+              <input id="f-your-name" name="your_name" type="text" autocomplete="name" data-msg="Enter your full name">
+            </div>
+          </fieldset>
+
+          <div class="field" data-field="email">
+            <label for="f-email">Email address</label>
+            <p class="hint" id="f-email-hint">We only use it to contact you about this case.</p>
+            <p class="error" id="f-email-error" hidden></p>
+            <input id="f-email" name="email" type="email" autocomplete="email" spellcheck="false" required aria-describedby="f-email-hint" data-msg="Enter your email address" data-msg-format="Enter an email address like name@example.com">
+          </div>
+        </fieldset>
+
+        <fieldset class="group" id="privacy">
+          <legend>Privacy</legend>
+          <p class="note">We never make your information public without your consent. We share cases with the White House and with advocacy groups that agree to keep them private.</p>
+
+          <fieldset class="field choice" data-field="public_listing">
+            <legend>Can we put their name on the public list?</legend>
+            <p class="error" id="f-public-error" hidden></p>
+            <div class="radios">
+              <label class="radio"><input type="radio" name="public_listing" value="Yes" required data-msg="Select whether we can put their name on the public list"><span>Yes, list the name<small>Only the name appears on this site.</small></span></label>
+              <label class="radio"><input type="radio" name="public_listing" value="No"><span>No, keep it private<small>We still share the case privately with the White House.</small></span></label>
+            </div>
+          </fieldset>
+
+          <div class="field" data-field="consent">
+            <p class="error" id="f-consent-error" hidden></p>
+            <label class="check"><input id="f-consent" type="checkbox" name="consent" value="yes" required data-msg="Agree to how we share the case before you send it"><span>I agree that DOJ Victims can share this case with the White House and with advocacy groups that agree to keep it private.</span></label>
+          </div>
+        </fieldset>
+
+        <button class="btn send" type="submit">Send the case</button>
+      </form>
+
+      <div class="sent" id="sent" tabindex="-1" hidden>
+        <h3>Preview only</h3>
+        <p>This preview does not take cases yet, so nothing was sent. When the site goes live, this is where you will see that the case arrived.</p>
+        <button class="btn ghost" type="button" id="sent-back">Back to the form</button>
       </div>
     </div>
   </section>
@@ -212,12 +203,6 @@
 <footer>
   <div class="wrap">
     <p class="foot-name">DOJ Victims</p>
-    <p class="foot-line">DOJ Victims keeps a public list of Americans seeking a presidential pardon.</p>
-    <ul class="foot-nav">
-      <li><a href="#list">The List</a></li>
-      <li><a href="#submit">Get on the List</a></li>
-      <li><a href="#privacy">Privacy</a></li>
-    </ul>
     <p class="fine">DOJ Victims is an independent citizen project. It is not a government website, and it has no connection to the Department of Justice or the White House.</p>
     <p class="fine">&copy; 2026 DOJ Victims</p>
   </div>
