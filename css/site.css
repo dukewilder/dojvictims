@@ -180,7 +180,13 @@ form.stepped .group:not(.current){display:none}
 
 /* footer */
 footer{padding:48px 0 48px;background:var(--deep);border-top:1px solid var(--line);text-align:center}
-.foot-rule{width:min(360px,70%);margin:0 auto 22px}
+.social{display:flex;justify-content:center;gap:10px;list-style:none;padding:0;margin:18px 0 22px}
+.social a{display:grid;place-items:center;width:44px;height:44px;border:1px solid rgba(201,169,97,.45);border-radius:50%;color:var(--gold);transition:color .2s,border-color .2s,background .2s}
+.social a:hover{color:var(--night);background:var(--gold);border-color:var(--gold)}
+.social a:focus-visible{outline:2px solid var(--gold-hi);outline-offset:3px}
+.social svg{width:18px;height:18px;fill:currentColor}
+.social .ig{fill:none;stroke:currentColor;stroke-width:1.9}
+.social .ig .dot{fill:currentColor;stroke:none}
 .foot-name{font-family:var(--serif);font-weight:700;font-size:28px;letter-spacing:.18em;text-indent:.18em;text-transform:uppercase;color:var(--gold)}
 .fine{max-width:600px;margin:20px auto 0;font-size:15px;line-height:1.55;color:var(--faint)}
 .fine + .fine{margin-top:10px}
