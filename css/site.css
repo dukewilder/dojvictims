@@ -44,21 +44,21 @@ fieldset{border:0;min-width:0}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 
 /* masthead: Lady Justice, the name, the double rule */
-.masthead{padding-top:36px;text-align:center}
+.masthead{padding-top:32px;text-align:center}
 .crest{display:block;text-decoration:none;color:var(--gold)}
-.banner{width:100%;max-width:1000px;margin:0 auto}
-.wordmark{display:flex;align-items:center;justify-content:center;gap:28px;margin-top:2px;font-family:var(--serif);font-weight:700;font-size:clamp(40px,6.6vw,80px);line-height:1.05;letter-spacing:.18em;text-indent:.18em;text-transform:uppercase;color:var(--gold)}
+.banner{width:min(100%,800px,max(440px,calc((100svh - 600px) * 2.4)));margin:0 auto}
+.wordmark{display:flex;align-items:center;justify-content:center;gap:28px;margin-top:2px;font-family:var(--serif);font-weight:700;font-size:clamp(40px,5.6vw,72px);line-height:1.05;letter-spacing:.18em;text-indent:.18em;text-transform:uppercase;color:var(--gold)}
 .wordmark::before,.wordmark::after{content:"";flex:0 1 120px;height:1.5px;background:var(--gold)}
-.rule{height:7px;margin-top:30px;border-top:2px solid var(--gold);border-bottom:1px solid var(--gold)}
+.rule{height:7px;margin-top:24px;border-top:2px solid var(--gold);border-bottom:1px solid var(--gold)}
 
 /* hero */
-.hero{padding:80px 0 var(--sec);text-align:center}
-.hero h1{max-width:16ch;margin:0 auto;font-family:var(--serif);font-weight:700;font-size:clamp(46px,7.4vw,92px);line-height:1;letter-spacing:-.005em;color:var(--ivory);text-wrap:balance}
-.sigline{display:flex;align-items:flex-end;gap:14px;width:min(520px,86%);margin:60px auto 0}
+.hero{padding:40px 0 var(--sec);text-align:center}
+.hero h1{max-width:16ch;margin:0 auto;font-family:var(--serif);font-weight:700;font-size:clamp(46px,6vw,80px);line-height:1;letter-spacing:-.005em;color:var(--ivory);text-wrap:balance}
+.sigline{display:flex;align-items:flex-end;gap:14px;width:min(480px,86%);margin:36px auto 0}
 .sigline .x{font-family:var(--serif);font-weight:700;font-size:40px;line-height:1;margin-bottom:-3px;color:var(--gold)}
 .sigline .line{flex:1;border-bottom:1.5px solid var(--gold)}
 .promise{margin-top:16px;font-family:var(--serif);font-style:italic;font-weight:500;font-size:clamp(25px,3vw,36px);line-height:1.2;color:var(--gold-hi)}
-.actions{display:flex;justify-content:center;flex-wrap:wrap;gap:14px;margin-top:48px}
+.actions{display:flex;justify-content:center;flex-wrap:wrap;gap:14px;margin-top:32px}
 
 /* buttons */
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 32px;border:1.5px solid var(--gold);border-radius:0;background:var(--gold);color:var(--night);font-family:var(--text);font-size:17px;font-weight:600;line-height:1.2;text-decoration:none;cursor:pointer;transition:background-color .15s,border-color .15s}
@@ -73,18 +73,13 @@ fieldset{border:0;min-width:0}
 h2{font-family:var(--serif);font-weight:700;font-size:clamp(40px,5vw,60px);line-height:1.05;color:var(--gold);text-wrap:balance}
 .lede{margin-top:18px;text-wrap:balance;font-size:clamp(18px,1.7vw,20px);line-height:1.6;color:var(--soft)}
 
-/* the list: gold names. Static and stacked without JS or with reduced motion; a slow roll otherwise. */
+/* the list: gold names. A slow, constant roll; static and stacked without JS or with reduced motion. */
 .roll{text-align:center}
-.names li{font-family:var(--serif);font-weight:700;font-size:clamp(32px,4.6vw,54px);line-height:1.15;color:var(--gold-hi);padding:.18em 0;text-wrap:balance}
-.roll.live{--row:clamp(66px,8.4vw,96px);position:relative;height:calc(var(--row) * var(--rows,3));overflow:hidden;-webkit-mask-image:linear-gradient(transparent,#000 22%,#000 78%,transparent);mask-image:linear-gradient(transparent,#000 22%,#000 78%,transparent)}
-.roll.live .names{transition:transform .9s cubic-bezier(.65,0,.35,1)}
-.roll.live .names li{display:flex;align-items:center;justify-content:center;height:var(--row);padding:0 8px;white-space:nowrap;color:var(--gold);opacity:.6;transform:scale(.8);transition:opacity .9s,transform .9s,color .9s}
-.roll.live .names li.on{color:var(--gold-hi);opacity:1;transform:none}
-.roll.live .names.jump,.roll.live .names.jump li{transition:none}
-.roll-toggle{display:block;margin:22px auto 0;padding:6px 10px;background:none;border:0;font-family:var(--text);font-size:14px;font-weight:500;color:var(--faint);text-decoration:underline;text-underline-offset:3px;cursor:pointer}
-.roll-toggle:hover{color:var(--ivory)}
-.after{max-width:620px;margin:44px auto 0;text-align:center;font-size:18px;color:var(--soft)}
-.after a{font-weight:600;color:var(--gold-hi);text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px}
+.names li{font-family:var(--serif);font-weight:700;font-size:clamp(30px,4.2vw,50px);line-height:1.15;color:var(--gold-hi);padding:.16em 0;text-wrap:balance}
+.roll.live{--row:clamp(58px,7.2vw,84px);height:calc(var(--row) * 5);overflow:hidden;-webkit-mask-image:linear-gradient(transparent,#000 24%,#000 76%,transparent);mask-image:linear-gradient(transparent,#000 24%,#000 76%,transparent)}
+.roll.live .names{animation:roll var(--dur,40s) linear infinite;will-change:transform}
+.roll.live .names li{display:flex;align-items:center;justify-content:center;height:var(--row);padding:0 8px;white-space:nowrap}
+@keyframes roll{to{transform:translateY(-50%)}}
 
 /* the form: one column, GOV.UK-style patterns on navy */
 .group{margin-top:56px}
@@ -115,11 +110,13 @@ textarea{min-height:160px;line-height:1.55;resize:vertical}
 .radio > span,.check > span{position:relative;display:block;padding:4px 0 0 46px;min-height:32px}
 .radio > span::before,.check > span::before{content:"";position:absolute;left:0;top:0;width:32px;height:32px;border:2px solid var(--gold);background:var(--field)}
 .radio > span::before{border-radius:50%}
-.radio > span::after{content:"";position:absolute;left:8px;top:8px;width:16px;height:16px;border-radius:50%;background:var(--gold-hi);opacity:0}
-.check > span::after{content:"";position:absolute;left:10px;top:6px;width:9px;height:16px;border:solid var(--gold-hi);border-width:0 3px 3px 0;transform:rotate(45deg);opacity:0}
-.radio input:checked + span::after,.check input:checked + span::after{opacity:1}
+.radio input:checked + span::before,.check input:checked + span::before{background:var(--gold);border-color:var(--gold)}
+.check > span::after{content:"";position:absolute;left:11px;top:5px;width:10px;height:18px;border:solid var(--night);border-width:0 3px 3px 0;transform:rotate(45deg);opacity:0}
+.check input:checked + span::after{opacity:1}
+.radio input:checked + span{color:var(--gold-hi)}
 .radio input:focus-visible + span::before,.check input:focus-visible + span::before{outline:3px solid var(--gold-hi);outline-offset:3px}
 .radio:hover > span::before,.check:hover > span::before{border-color:var(--gold-hi)}
+.radio > span::before,.check > span::before{transition:background-color .12s,border-color .12s}
 .radio small{display:block;margin-top:2px;font-size:16px;color:var(--faint)}
 .check{font-weight:400}
 .check > span{font-size:17px;color:var(--soft)}
@@ -144,7 +141,7 @@ footer{padding:56px 0 48px;background:var(--deep);border-top:1px solid var(--lin
 .fine + .fine{margin-top:10px}
 
 @media (prefers-reduced-motion:reduce){
-  .roll.live .names,.roll.live .names li,.btn{transition:none}
+  .btn{transition:none}
 }
 @media (max-width:560px){
   body{font-size:17px}
@@ -155,7 +152,6 @@ footer{padding:56px 0 48px;background:var(--deep);border-top:1px solid var(--lin
   .hero{padding-top:56px}
   .sigline{margin-top:46px}
   .actions .btn{width:100%}
-  .roll.live .names li{white-space:normal;line-height:1.05}
   .group > legend{font-size:28px}
   .reveal{margin-left:15px;padding-left:20px}
 }

@@ -1,4 +1,4 @@
-// DOJ Victims. The rolling list of names, and a preview form that checks its answers and sends nothing.
+// DOJ Victims. The rolling list of names and a preview form that checks its answers and sends nothing.
 (function () {
   'use strict';
 
@@ -7,72 +7,19 @@
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (roll && !reduce) startRoll(roll);
 
+  // One copy of the names follows the originals, so moving up by half the list loops without a seam.
+  // Copies are hidden from screen readers, which read each name once.
   function startRoll(box) {
     var list = box.querySelector('.names');
     var originals = Array.prototype.slice.call(list.children);
-    var count = originals.length;
-    if (count < 2) return;
-
-    var rows = count >= 5 ? 5 : 3;          // odd, so one name sits in the middle
-    var mid = (rows - 1) / 2;
-
-    // Pad the front and back with copies so the window is always full and the loop is seamless.
-    // Copies are hidden from screen readers, which read the real names once.
-    function copy(i) {
-      var li = originals[((i % count) + count) % count].cloneNode(true);
-      li.setAttribute('aria-hidden', 'true');
-      return li;
-    }
-    for (var b = 1; b <= mid; b++) list.insertBefore(copy(count - b), list.firstChild);
-    for (var a = 0; a < count + mid; a++) list.appendChild(copy(a));
-
+    if (originals.length < 6) return;      // too few to fill the window; leave the plain list
+    originals.forEach(function (li) {
+      var c = li.cloneNode(true);
+      c.setAttribute('aria-hidden', 'true');
+      list.appendChild(c);
+    });
+    box.style.setProperty('--dur', (originals.length * 3.6) + 's');
     box.classList.add('live');
-    box.style.setProperty('--rows', rows);
-
-    var items = list.children;
-    var step = 0;                           // which original name is in the middle
-    var timer = null;
-    var paused = false;
-    var toggle = document.querySelector('.roll-toggle');
-
-    function rowHeight() { return items[0].getBoundingClientRect().height; }
-
-    function place(animate) {
-      list.classList.toggle('jump', !animate);
-      list.style.transform = 'translateY(' + (-step * rowHeight()) + 'px)';
-      for (var i = 0; i < items.length; i++) items[i].classList.toggle('on', i === step + mid);
-      if (!animate) { void list.offsetHeight; list.classList.remove('jump'); }
-    }
-
-    function advance() {
-      step += 1;
-      place(true);
-      if (step === count) {
-        // We are now showing copies identical to the start. Snap back without motion.
-        setTimeout(function () { step = 0; place(false); }, 950);
-      }
-    }
-
-    function run() { if (!timer && !paused && !document.hidden) timer = setInterval(advance, 3000); }
-    function halt() { clearInterval(timer); timer = null; }
-
-    place(false);
-    run();
-
-    box.addEventListener('mouseenter', halt);
-    box.addEventListener('mouseleave', run);
-    document.addEventListener('visibilitychange', function () { document.hidden ? halt() : run(); });
-    window.addEventListener('resize', function () { place(false); });
-
-    if (toggle) {
-      toggle.hidden = false;
-      toggle.addEventListener('click', function () {
-        paused = !paused;
-        toggle.textContent = paused ? 'Play' : 'Pause';
-        toggle.setAttribute('aria-pressed', paused ? 'true' : 'false');
-        paused ? halt() : run();
-      });
-    }
   }
 
   /* ---------- The form ---------- */
