@@ -19,7 +19,7 @@
 <link rel="preload" href="fonts/CormorantGaramond-Bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="img/banner.webp" as="image" type="image/webp" imagesrcset="img/banner-900.webp 900w, img/banner.webp 1600w" imagesizes="(max-width: 1100px) 100vw, 1000px">
 <link rel="preload" href="fonts/LibreFranklin-Variable.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css?v=25">
+<link rel="stylesheet" href="css/site.css?v=26">
 </head>
 <body>
 <a class="skip" href="#list">Skip to the list</a>
@@ -102,12 +102,13 @@
           <li>Your contact details</li>
           <li>Privacy</li>
         </ol>
+        <p class="req-note"><span class="req" aria-hidden="true">*</span> Required</p>
 
         <fieldset class="group">
           <legend>The person charged</legend>
 
           <div class="field" data-field="name">
-            <label for="f-name">Full name</label>
+            <label for="f-name">Full name&#8288;<span class="req" aria-hidden="true">*</span></label>
             <p class="error" id="f-name-error" hidden></p>
             <input id="f-name" name="name" type="text" autocomplete="off" spellcheck="false" required data-msg="Enter the full name of the person charged">
           </div>
@@ -119,7 +120,7 @@
           </div>
 
           <fieldset class="field choice" data-field="currently_incarcerated">
-            <legend>Are they in prison now?</legend>
+            <legend>Are they in prison now?&#8288;<span class="req" aria-hidden="true">*</span></legend>
             <p class="error" id="f-inc-error" hidden></p>
             <div class="radios inline">
               <label class="radio"><input type="radio" name="currently_incarcerated" value="Yes" required data-msg="Select whether they are in prison now" aria-controls="inmate"><span>Yes</span></label>
@@ -145,14 +146,14 @@
           </div>
 
           <div class="field" data-field="summary_of_allegations">
-            <label for="f-summary">What did the DOJ charge them with?</label>
+            <label for="f-summary">What did the DOJ charge them with?&#8288;<span class="req" aria-hidden="true">*</span></label>
             <p class="hint" id="f-summary-hint">A few sentences in plain words is enough.</p>
             <p class="error" id="f-summary-error" hidden></p>
             <textarea id="f-summary" name="summary_of_allegations" rows="5" required aria-describedby="f-summary-hint" data-msg="Tell us what the DOJ charged them with"></textarea>
           </div>
 
           <fieldset class="field choice" data-field="clemency_application_submitted">
-            <legend>Have they applied for clemency?</legend>
+            <legend>Have they applied for clemency?&#8288;<span class="req" aria-hidden="true">*</span></legend>
             <p class="error" id="f-clem-error" hidden></p>
             <div class="radios inline">
               <label class="radio"><input type="radio" name="clemency_application_submitted" value="Yes" required data-msg="Select whether they have applied for clemency"><span>Yes</span></label>
@@ -177,21 +178,21 @@
           <legend>Your contact details</legend>
 
           <fieldset class="field choice" data-field="submitter">
-            <legend>Is this your own case?</legend>
+            <legend>Is this your own case?&#8288;<span class="req" aria-hidden="true">*</span></legend>
             <p class="error" id="f-who-error" hidden></p>
             <div class="radios">
               <label class="radio"><input type="radio" name="submitter" value="self" required data-msg="Select whether this is your own case"><span>Yes, it&rsquo;s my case</span></label>
               <label class="radio"><input type="radio" name="submitter" value="other" aria-controls="your-name"><span>No, I&rsquo;m family or a friend</span></label>
             </div>
             <div class="field reveal" id="your-name" data-field="your_name" hidden>
-              <label for="f-your-name">Your full name</label>
+              <label for="f-your-name">Your full name&#8288;<span class="req" aria-hidden="true">*</span></label>
               <p class="error" id="f-your-name-error" hidden></p>
               <input id="f-your-name" name="your_name" type="text" autocomplete="name" data-msg="Enter your full name">
             </div>
           </fieldset>
 
           <div class="field" data-field="email">
-            <label for="f-email">Email address</label>
+            <label for="f-email">Email address&#8288;<span class="req" aria-hidden="true">*</span></label>
             <p class="hint" id="f-email-hint">We only use it to contact you about this case.</p>
             <p class="error" id="f-email-error" hidden></p>
             <input id="f-email" name="email" type="email" autocomplete="email" spellcheck="false" required aria-describedby="f-email-hint" data-msg="Enter your email address" data-msg-format="Enter an email address like name@example.com">
@@ -209,7 +210,7 @@
           <p class="note">We never make your information public without your consent. We share cases with the White House and with advocacy groups that agree to keep them private.</p>
 
           <fieldset class="field choice" data-field="public_listing">
-            <legend>Can we put their name on the public list?</legend>
+            <legend>Can we put their name on the public list?&#8288;<span class="req" aria-hidden="true">*</span></legend>
             <p class="error" id="f-public-error" hidden></p>
             <div class="radios">
               <label class="radio"><input type="radio" name="public_listing" value="Yes" required data-msg="Select whether we can put their name on the public list"><span>Yes, list the name<small>Only the name appears on this site.</small></span></label>
@@ -219,7 +220,7 @@
 
           <div class="field" data-field="consent">
             <p class="error" id="f-consent-error" hidden></p>
-            <label class="check"><input id="f-consent" type="checkbox" name="consent" value="yes" required data-msg="Agree to how we share the case before you send it"><span>I agree that DOJ Victims can share this case with the White House and with advocacy groups that agree to keep it private.</span></label>
+            <label class="check"><input id="f-consent" type="checkbox" name="consent" value="yes" required data-msg="Agree to how we share the case before you send it"><span>I agree that DOJ Victims can share this case with the White House and with advocacy groups that agree to keep it private.&#8288;<span class="req" aria-hidden="true">*</span></span></label>
           </div>
         </fieldset>
 

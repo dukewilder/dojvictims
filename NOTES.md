@@ -33,7 +33,7 @@ There is no merch, no podcast, no blog and no history section. Keep it that way 
 - GitHub Pages serves the `gh-pages` branch, so every change goes to both branches:
   `git push origin main && git push origin main:gh-pages`
 - Pages takes about a minute to update. Check with curl before calling a change live.
-- The stylesheet and script are cache-busted with a query string in `index.html`. Bump the number on every change to that file. Current versions are `css/site.css?v=25` and `js/site.js?v=14`.
+- The stylesheet and script are cache-busted with a query string in `index.html`. Bump the number on every change to that file. Current versions are `css/site.css?v=26` and `js/site.js?v=14`.
 - `.nojekyll` stops GitHub from running Jekyll over the files.
 - Link previews (iMessage, X, Slack, Facebook) cache the share image. A new `img/og.png` can take a while to show where the link was already shared. X's card validator or a fresh paste of the link forces a refresh.
 - Local testing uses `python3 -m http.server 8805` in the repo folder and Playwright screenshots (`tools/shot.py url out width height [full]`).
@@ -91,6 +91,8 @@ The form runs in three steps with a progress bar of three segments above it.
 2. **Your contact details.** Whether this is your own case (a No reveals "Your full name"), email address and phone number (optional).
 3. **Privacy.** Whether their name can go on the public list (No keeps it private but still shares the case with the White House), and a consent checkbox.
 
+Every required question has a small red asterisk (`#EF5B5F`, 5.4:1 against the background) after its label, and a key at the top of the form reads "* Required". Optional questions keep their "(optional)" tag. The asterisk is hidden from screen readers, because the fields carry `required` and announce it themselves. A word joiner (`&#8288;`) before each asterisk stops it wrapping onto a line of its own on phones. Added on 10 December.
+
 Just above the Continue button a step counter repeats the progress, with three short bars, "Step 1 of 3" and the next step's name on the right ("Next: Your contact details", then "Next: Privacy", then "Last step"). It was added on 10 December so people can follow along without scrolling back to the bar at the top. On phones the three short bars are hidden so the line fits on one row down to 320px wide. Screen readers skip it because the top bar already announces the current step.
 
 Continue checks the current step before moving on. Enter acts as Continue. Errors show beside each field and in a summary box at the top that takes focus. Sending shows the "Preview only" panel with a link back to the form. On desktop the heading and lede sit on the left and the form on the right.
@@ -117,6 +119,7 @@ The icons are 44px gold-outlined circles, large enough to tap on a phone, and fi
 | Field line | `#7D6C4A` | Form field borders (3.6:1 against the field, above the 3:1 rule for controls) |
 | Button gradient | `#D8BC77` to `#C29E55` | Solid buttons, with `#E6CC8C` to `#D0AE63` on hover |
 | Error | `#F4939A` | Form errors |
+| Required | `#EF5B5F` | The asterisk on required form questions |
 
 The one-gold rule dates from 10 December. Before that, the lighter gold was used for the "Doj" script, the signature, the X, the promise line, the turning names, the seconds on the counter and some form states, and the counter's "years" and "days" were faded. Dylan noticed the counter and the "Doj" didn't match the rest and asked for consistency throughout. The lighter gold now appears only for hover and focus feedback. Keep it out of anything that is part of the brand.
 

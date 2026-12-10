@@ -22,6 +22,7 @@
   --btn-top-hi:#E6CC8C;
   --btn-bottom-hi:#D0AE63;
   --err:#F4939A;
+  --req:#EF5B5F;
   --serif:'Cormorant Garamond','Garamond','Georgia',serif;
   --text:'Libre Franklin','Franklin Gothic Medium','Helvetica Neue',Arial,sans-serif;
   --gutter:28px;
@@ -163,6 +164,9 @@ input.short{max-width:300px}
 .step-count .now{font-weight:600;color:var(--ivory)}
 .step-count .up{margin-left:auto;color:var(--faint)}
 .step-count + .step-nav{margin-top:14px}
+.req{margin-left:.2em;color:var(--req);font-weight:700}
+.req-note{margin:-24px 0 32px;font-size:15px;color:var(--soft)}
+.req-note .req{margin:0 .15em 0 0}
 .step-nav{display:flex;gap:14px;margin-top:52px}
 .step-nav .btn{min-height:62px;font-size:19px}
 .step-nav .next,.step-nav .send{flex:1}
