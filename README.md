@@ -17,4 +17,4 @@ The `brand` folder holds the Lady Justice engraving as transparent PNGs in gold 
 
 ## Type
 
-The site is set in Old Standard TT and Libre Franklin, used under the SIL Open Font License. The license files are in the `fonts` folder.
+The name is set in Cormorant Garamond, and the site in Old Standard TT and Libre Franklin, used under the SIL Open Font License. The license files are in the `fonts` folder.
