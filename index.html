@@ -18,24 +18,23 @@
 <link rel="preload" href="fonts/CormorantGaramond-Bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="img/banner.webp" as="image" type="image/webp" imagesrcset="img/banner-900.webp 900w, img/banner.webp 1600w" imagesizes="(max-width: 1100px) 100vw, 1000px">
 <link rel="preload" href="fonts/LibreFranklin-Variable.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="css/site.css?v=13">
+<link rel="stylesheet" href="css/site.css?v=15">
 </head>
 <body>
 <a class="skip" href="#list">Skip to the list</a>
 
-<header class="masthead">
-  <div class="wrap">
+<header class="doc">
+  <span class="corner tl" aria-hidden="true"></span><span class="corner tr" aria-hidden="true"></span><span class="corner bl" aria-hidden="true"></span><span class="corner br" aria-hidden="true"></span>
+  <div class="masthead">
+    <div class="wrap">
     <a class="crest" href="./" aria-label="DOJ Victims home">
       <img class="banner" src="img/banner.webp" srcset="img/banner-900.webp 900w, img/banner.webp 1600w" sizes="(max-width: 1100px) 100vw, 1000px" alt="" width="1600" height="666" fetchpriority="high">
       <span class="wordmark">DOJ Victims</span>
     </a>
     <div class="rule" aria-hidden="true"><span></span><svg viewBox="0 0 24 24" focusable="false"><path d="M12 1.5l3.09 7.26 7.86.69-5.96 5.2 1.78 7.7L12 18.27 5.23 22.35l1.78-7.7-5.96-5.2 7.86-.69z"/></svg><span></span></div>
+    </div>
   </div>
-</header>
-
-<main>
-  <div class="top">
-  <section class="hero">
+  <div class="hero">
     <div class="wrap">
       <h1>Targeted by their own government.</h1>
       <div class="sigline" aria-hidden="true"><span class="x">X</span><span class="line"><canvas class="sig" width="803" height="230" data-src="img/hancock.png" data-ms="1500"></canvas></span></div>
@@ -45,7 +44,10 @@
         <a class="btn ghost" href="#list">See the list</a>
       </div>
     </div>
-  </section>
+  </div>
+</header>
+
+<main>
 
   <section class="band" id="list" aria-labelledby="list-h">
     <div class="wrap">
@@ -53,6 +55,8 @@
         <h2 id="list-h">The List</h2>
         <p class="lede">The Justice Department piled charges on these Americans and locked them up to send a message. A pardon from the President ends it.</p>
       </div>
+
+      <div class="vrule" aria-hidden="true"></div>
 
       <div class="roll" data-roll>
         <ul class="names" aria-label="Names on the list">
@@ -78,13 +82,13 @@
     </div>
   </section>
 
-  </div>
 
   <section class="plain" id="submit" aria-labelledby="submit-h">
     <div class="wrap narrow">
       <div class="head">
         <h2 id="submit-h">Get on the List</h2>
         <p class="lede">Did the DOJ do this to you or someone in your family? Tell us about the case. We put it in front of the people who can end it.</p>
+        <p class="assure">Three short steps. Nothing goes public without your consent.</p>
       </div>
 
       <div class="error-summary" id="error-summary" tabindex="-1" role="alert" hidden>
@@ -237,12 +241,13 @@
 
 <footer>
   <div class="wrap">
+    <div class="rule foot-rule" aria-hidden="true"><span></span><svg viewBox="0 0 24 24" focusable="false"><path d="M12 1.5l3.09 7.26 7.86.69-5.96 5.2 1.78 7.7L12 18.27 5.23 22.35l1.78-7.7-5.96-5.2 7.86-.69z"/></svg><span></span></div>
     <p class="foot-name">DOJ Victims</p>
     <p class="fine">DOJ Victims is an independent citizen project. It is not a government website, and it has no connection to the Department of Justice or the White House.</p>
     <p class="fine">&copy; 2026 DOJ Victims</p>
   </div>
 </footer>
 
-<script src="js/site.js?v=11" defer></script>
+<script src="js/site.js?v=12" defer></script>
 </body>
 </html>
