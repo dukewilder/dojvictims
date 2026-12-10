@@ -7,8 +7,8 @@
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   if (roll && !reduce) startRoll(roll);
 
-  // The names sit on a drum that turns slowly and never stops. Each name is placed by its angle on the drum:
-  // up or down by the sine, squashed by the cosine, so names bunch up and dim toward the top and bottom.
+  // The names sit on a 3D drum that turns slowly and never stops. Each name is tilted to its angle on the drum,
+  // so names curve away, shrink and dim toward the top and bottom.
   // Screen readers get the plain list, which stays in the page but out of sight.
   function startRoll(box) {
     var names = Array.prototype.map.call(box.querySelectorAll('.names li'), function (li) { return li.textContent; });
@@ -32,6 +32,7 @@
       row = h / 6;
       radius = (h / 2) / Math.sin(80 * Math.PI / 180);
       step = row / radius;                  // radians between names, so the front of the drum keeps normal spacing
+      wheel.style.setProperty('--persp', (radius * 1.8).toFixed(0) + 'px');
     }
     measure();
     window.addEventListener('resize', measure);
@@ -49,14 +50,25 @@
         if (Math.abs(ang) > 1.5) { sp.style.opacity = 0; continue; }
         var c = Math.cos(ang);
         sp.textContent = names[((k % n) + n) % n];
-        sp.style.transform = 'translateY(' + (radius * Math.sin(ang)).toFixed(2) + 'px) scaleY(' + c.toFixed(4) + ')';
-        sp.style.opacity = Math.pow(c, 1.6).toFixed(3);
+        sp.style.transform = 'translateZ(' + (-radius).toFixed(1) + 'px) rotateX(' + (-ang).toFixed(4) + 'rad) translateZ(' + radius.toFixed(1) + 'px) scale(' + Math.sqrt(c).toFixed(4) + ')';
+        sp.style.opacity = Math.pow(c, 1.4).toFixed(3);
       }
       requestAnimationFrame(frame);
     }
     document.addEventListener('visibilitychange', function () { last = null; });
     requestAnimationFrame(frame);
   }
+
+  /* ---------- The tally under the list ---------- */
+  (function () {
+    var items = document.querySelectorAll('.names li');
+    var years = 0;
+    Array.prototype.forEach.call(items, function (li) { years += parseFloat(li.dataset.years) || 0; });
+    var nEl = document.querySelector('[data-tally="names"]');
+    var yEl = document.querySelector('[data-tally="years"]');
+    if (nEl) nEl.textContent = items.length;
+    if (yEl) yEl.textContent = Math.round(years);
+  })();
 
   /* ---------- The form ---------- */
   var form = document.getElementById('case-form');
@@ -77,10 +89,19 @@
     yourName.required = show;
     if (!show) clearField(reveal);
   }
+  // In prison: offer the inmate number box.
+  var inmate = document.getElementById('inmate');
+  function syncInmate() {
+    var yes = form.querySelector('input[name="currently_incarcerated"][value="Yes"]');
+    inmate.hidden = !yes.checked;
+    yes.setAttribute('aria-expanded', yes.checked ? 'true' : 'false');
+  }
   form.addEventListener('change', function (e) {
     if (e.target.name === 'submitter') syncReveal();
+    if (e.target.name === 'currently_incarcerated') syncInmate();
   });
   syncReveal();
+  syncInmate();
 
   // Each checked question: the wrapper that shows the error, the control to focus, and the message.
   function questions() {

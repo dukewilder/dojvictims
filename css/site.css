@@ -46,7 +46,7 @@ fieldset{border:0;min-width:0}
 /* masthead: Lady Justice, the name, the double rule */
 .masthead{padding-top:32px;text-align:center}
 .crest{display:block;text-decoration:none;color:var(--gold)}
-.banner{width:min(100%,800px,max(440px,calc((100svh - 600px) * 2.4)));margin:0 auto}
+.banner{width:min(100%,800px,max(440px,calc((100svh - 630px) * 2.4)));margin:0 auto}
 .wordmark{display:flex;align-items:center;justify-content:center;gap:28px;margin-top:2px;font-family:var(--serif);font-weight:700;font-size:clamp(40px,5.6vw,72px);line-height:1.05;letter-spacing:.18em;text-indent:.18em;text-transform:uppercase;color:var(--gold)}
 .wordmark::before,.wordmark::after{content:"";flex:0 1 120px;height:1.5px;background:var(--gold)}
 .rule{height:7px;margin-top:24px;border-top:2px solid var(--gold);border-bottom:1px solid var(--gold)}
@@ -54,10 +54,12 @@ fieldset{border:0;min-width:0}
 /* hero */
 .hero{padding:40px 0 var(--sec);text-align:center}
 .hero h1{max-width:16ch;margin:0 auto;font-family:var(--serif);font-weight:700;font-size:clamp(46px,6vw,80px);line-height:1;letter-spacing:-.005em;color:var(--ivory);text-wrap:balance}
-.sigline{display:flex;align-items:flex-end;gap:14px;width:min(480px,86%);margin:36px auto 0}
+.sigline{display:flex;align-items:flex-end;gap:14px;width:min(480px,86%);margin:58px auto 0}
 .sigline .x{font-family:var(--serif);font-weight:700;font-size:40px;line-height:1;margin-bottom:-3px;color:var(--gold)}
-.sigline .line{flex:1;border-bottom:1.5px solid var(--gold)}
-.promise{margin-top:16px;font-family:var(--serif);font-style:italic;font-weight:500;font-size:clamp(25px,3vw,36px);line-height:1.2;color:var(--gold-hi)}
+.sigline .line{position:relative;flex:1;border-bottom:1.5px solid var(--gold)}
+.sig{position:absolute;left:5%;bottom:0;width:84%;height:auto;transform:translateY(30%);fill:var(--gold-hi);stroke:var(--gold-hi);stroke-width:9;stroke-linejoin:round;overflow:visible;animation:sign 2.4s cubic-bezier(.5,.1,.5,.95) .6s both}
+@keyframes sign{from{clip-path:inset(-10% 100% -10% 0)}to{clip-path:inset(-10% -2% -10% 0)}}
+.promise{margin-top:40px;font-family:var(--serif);font-style:italic;font-weight:500;font-size:clamp(25px,3vw,36px);line-height:1.2;color:var(--gold-hi)}
 .actions{display:flex;justify-content:center;flex-wrap:wrap;gap:14px;margin-top:32px}
 
 /* buttons */
@@ -78,7 +80,14 @@ h2{font-family:var(--serif);font-weight:700;font-size:clamp(40px,5vw,60px);line-
 .names li{font-family:var(--serif);font-weight:700;font-size:clamp(30px,4.2vw,50px);line-height:1.15;color:var(--gold-hi);padding:.16em 0;text-wrap:balance}
 .roll.live{--row:clamp(56px,7vw,84px);position:relative;height:calc(var(--row) * 6);overflow:hidden;-webkit-mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent);mask-image:linear-gradient(transparent,#000 14%,#000 86%,transparent)}
 .roll.live .names{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-.wheel span{position:absolute;left:0;right:0;top:50%;height:var(--row);margin-top:calc(var(--row) / -2);display:flex;align-items:center;justify-content:center;padding:0 8px;white-space:nowrap;font-family:var(--serif);font-weight:700;font-size:clamp(30px,4.2vw,50px);line-height:1;color:var(--gold-hi);will-change:transform,opacity}
+.wheel{position:absolute;inset:0;perspective:var(--persp,1400px)}
+.wheel span{position:absolute;backface-visibility:hidden;left:0;right:0;top:50%;height:var(--row);margin-top:calc(var(--row) / -2);display:flex;align-items:center;justify-content:center;padding:0 8px;white-space:nowrap;font-family:var(--serif);font-weight:700;font-size:clamp(30px,4.2vw,50px);line-height:1;color:var(--gold-hi);will-change:transform,opacity}
+
+
+.tally{display:flex;justify-content:center;gap:clamp(40px,8vw,96px);margin-top:36px;text-align:center}
+.tally div{display:flex;flex-direction:column-reverse}
+.tally dd{font-family:var(--serif);font-variant-numeric:lining-nums;font-feature-settings:'lnum' 1;font-weight:700;font-size:clamp(48px,6vw,72px);line-height:1;color:var(--gold)}
+.tally dt{margin-top:8px;font-size:16px;color:var(--soft)}
 
 /* the form: one column, GOV.UK-style patterns on navy */
 .group{margin-top:56px}
@@ -93,11 +102,12 @@ h2{font-family:var(--serif);font-weight:700;font-size:clamp(40px,5vw,60px);line-
 .field > label + input,.field > label + textarea,.field > label + .money,.hint + input,.hint + textarea,.hint + .money,.error + input,.error + textarea,.error + .money{margin-top:10px}
 .note{font-size:17px;line-height:1.6;color:var(--soft);margin-bottom:30px}
 
-input[type=text],input[type=email],textarea{display:block;width:100%;min-height:56px;padding:14px 16px;border:1.5px solid var(--line);border-radius:0;background:var(--field);color:var(--ivory);font-family:var(--text);font-size:18px;line-height:1.4;-webkit-appearance:none;appearance:none}
-input[type=text]:hover,input[type=email]:hover,textarea:hover{border-color:var(--gold)}
-input[type=text]:focus,input[type=email]:focus,textarea:focus{border-color:var(--gold-hi);outline:3px solid var(--gold-hi);outline-offset:0}
+input[type=text],input[type=email],input[type=tel],textarea{display:block;width:100%;min-height:56px;padding:14px 16px;border:1.5px solid var(--line);border-radius:0;background:var(--field);color:var(--ivory);font-family:var(--text);font-size:18px;line-height:1.4;-webkit-appearance:none;appearance:none}
+input[type=text]:hover,input[type=email]:hover,input[type=tel]:hover,textarea:hover{border-color:var(--gold)}
+input[type=text]:focus,input[type=email]:focus,input[type=tel]:focus,textarea:focus{border-color:var(--gold-hi);outline:3px solid var(--gold-hi);outline-offset:0}
 textarea{min-height:160px;line-height:1.55;resize:vertical}
 .money{display:flex;max-width:300px}
+input.short{max-width:300px}
 .money .prefix{display:flex;align-items:center;padding:0 14px;border:1.5px solid var(--line);border-right:0;background:var(--band);font-size:18px;font-weight:600;color:var(--gold)}
 .field.has-error{padding-left:16px;border-left:4px solid var(--err)}
 .field.has-error input[type=text],.field.has-error input[type=email],.field.has-error textarea{border-color:var(--err)}
@@ -141,6 +151,7 @@ footer{padding:56px 0 48px;background:var(--deep);border-top:1px solid var(--lin
 
 @media (prefers-reduced-motion:reduce){
   .btn{transition:none}
+  .sig{animation:none}
 }
 @media (max-width:560px){
   body{font-size:17px}
@@ -149,7 +160,8 @@ footer{padding:56px 0 48px;background:var(--deep);border-top:1px solid var(--lin
   .wordmark::before,.wordmark::after{display:none}
   .rule{margin-top:22px}
   .hero{padding-top:56px}
-  .sigline{margin-top:46px}
+  .sigline{margin-top:56px;gap:10px}
+  .sigline .x{font-size:30px;margin-bottom:-2px}
   .actions .btn{width:100%}
   .group > legend{font-size:28px}
   .reveal{margin-left:15px;padding-left:20px}
