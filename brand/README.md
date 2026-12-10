@@ -23,8 +23,8 @@ Every SVG is fully outlined, so it needs no fonts installed.
 | Night | `#0B1530` | Main background |
 | Band | `#0F1C3E` | Alternate section background |
 | Deep | `#070F24` | Footer |
-| Gold | `#C9A961` | The art, the name's capitals, headings, rules |
-| Gold light | `#E2C887` | The script, the signature, the promise line, highlights |
+| Gold | `#C9A961` | Everything gold: the art, the whole name, the signature, headings, numbers, rules |
+| Gold light | `#E2C887` | Hover and focus states on the website only. Never in the logo or the artwork |
 | Ivory | `#F1EADB` | Headlines and body text on navy |
 | Dark gold | `#8C6E2F` | Gold on white or ivory paper (plain gold is too pale to read there) |
 

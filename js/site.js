@@ -24,7 +24,7 @@
         var a = src[i * 4 + 1];
         if (!a) continue;
         at.push(i * 4 + 3); when.push(src[i * 4]); ink.push(a);
-        px[i * 4] = 226; px[i * 4 + 1] = 200; px[i * 4 + 2] = 135;
+        px[i * 4] = 201; px[i * 4 + 1] = 169; px[i * 4 + 2] = 97;
       }
       var ms = +sig.dataset.ms || 4800;
       function paint(level) {

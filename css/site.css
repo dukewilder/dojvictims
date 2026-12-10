@@ -74,16 +74,16 @@ fieldset{border:0;min-width:0}
 .hero{padding-top:44px;text-align:center}
 .hero h1{max-width:16ch;margin:0 auto;font-family:var(--serif);font-weight:700;font-size:clamp(46px,5.6vw,78px);line-height:1;letter-spacing:-.005em;color:var(--ivory);text-wrap:balance}
 .sigline{display:flex;align-items:flex-end;gap:14px;width:var(--sigw);margin:56px auto 0}
-.sigline .x{font-family:var(--serif);font-weight:700;font-size:40px;line-height:1;margin-bottom:-3px;color:var(--gold-hi)}
+.sigline .x{font-family:var(--serif);font-weight:700;font-size:40px;line-height:1;margin-bottom:-3px;color:var(--gold)}
 .sigline .line{position:relative;flex:1;border-bottom:1.5px solid var(--gold)}
 .sig{position:absolute;left:-6%;bottom:0;width:104%;height:auto;transform:translateY(50.0%);pointer-events:none}
-.promise{margin-top:calc(var(--sigw) * .135 + 18px);font-family:var(--serif);font-style:italic;font-weight:500;font-size:clamp(25px,2.8vw,34px);line-height:1.2;color:var(--gold-hi)}
+.promise{margin-top:calc(var(--sigw) * .135 + 18px);font-family:var(--serif);font-style:italic;font-weight:500;font-size:clamp(25px,2.8vw,34px);line-height:1.2;color:var(--gold)}
 .actions{display:flex;justify-content:center;flex-wrap:wrap;gap:14px;margin-top:26px}
 
 /* buttons */
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:56px;padding:0 34px;border:1px solid var(--gold);border-radius:0;background:linear-gradient(180deg,var(--btn-top),var(--btn-bottom));box-shadow:inset 0 1px 0 rgba(255,244,214,.45);color:var(--night);font-family:var(--text);font-size:17px;font-weight:600;letter-spacing:.01em;line-height:1.2;text-decoration:none;cursor:pointer;transition:background-color .15s,border-color .15s}
 .btn:hover{background:linear-gradient(180deg,var(--btn-top-hi),var(--btn-bottom-hi));border-color:var(--gold-hi)}
-.btn.ghost{background:transparent;box-shadow:none;color:var(--gold-hi)}
+.btn.ghost{background:transparent;box-shadow:none;color:var(--gold)}
 .btn.ghost:hover{background:rgba(201,169,97,.12)}
 
 /* sections */
@@ -92,17 +92,17 @@ fieldset{border:0;min-width:0}
 .head{max-width:640px;margin:0 auto 52px;text-align:center}
 h2{font-family:var(--serif);font-weight:700;font-size:clamp(40px,5vw,60px);line-height:1.05;color:var(--gold);text-wrap:balance}
 .vrule{display:none}
-.assure{margin-top:14px;font-size:16px;line-height:1.5;color:var(--gold-hi)}
+.assure{margin-top:14px;font-size:16px;line-height:1.5;color:var(--gold)}
 .lede{margin-top:18px;text-wrap:balance;font-size:clamp(18px,1.7vw,20px);line-height:1.6;color:var(--soft)}
 
 #list .head{margin-bottom:12px}
 /* the list: gold names on a slowly turning wheel. Static and stacked without JS or with reduced motion. */
 .roll{text-align:center}
-.names li{font-family:var(--serif);font-weight:700;font-size:clamp(30px,4.2vw,50px);line-height:1.15;color:var(--gold-hi);padding:.16em 0;text-wrap:balance}
+.names li{font-family:var(--serif);font-weight:700;font-size:clamp(30px,4.2vw,50px);line-height:1.15;color:var(--gold);padding:.16em 0;text-wrap:balance}
 .roll.live{--row:clamp(56px,7vw,84px);position:relative;height:calc(var(--row) * var(--rows, 6));overflow:hidden;-webkit-mask-image:linear-gradient(transparent 6%,#000 30%,#000 70%,transparent 94%);mask-image:linear-gradient(transparent 6%,#000 30%,#000 70%,transparent 94%)}
 .roll.live .names{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .wheel{position:absolute;inset:0;perspective:var(--persp,1400px)}
-.wheel span{position:absolute;backface-visibility:hidden;left:0;right:0;top:50%;height:var(--row);margin-top:calc(var(--row) / -2);display:flex;align-items:center;justify-content:center;padding:0 8px;white-space:nowrap;font-family:var(--serif);font-weight:700;font-size:clamp(30px,4.2vw,50px);line-height:1;color:var(--gold-hi);will-change:transform,opacity}
+.wheel span{position:absolute;backface-visibility:hidden;left:0;right:0;top:50%;height:var(--row);margin-top:calc(var(--row) / -2);display:flex;align-items:center;justify-content:center;padding:0 8px;white-space:nowrap;font-family:var(--serif);font-weight:700;font-size:clamp(30px,4.2vw,50px);line-height:1;color:var(--gold);will-change:transform,opacity}
 
 
 .tally{display:flex;justify-content:center;gap:clamp(40px,8vw,96px);margin-top:8px;text-align:center}
@@ -111,8 +111,7 @@ h2{font-family:var(--serif);font-weight:700;font-size:clamp(40px,5vw,60px);line-
 .tally dt{margin-top:8px;font-size:16px;color:var(--soft)}
 .tally{flex-wrap:wrap;row-gap:28px}
 .clock dd{font-variant-numeric:lining-nums tabular-nums;font-feature-settings:'lnum' 1,'tnum' 1;white-space:nowrap}
-.clock .u{font-size:.5em;margin:0 .35em 0 .08em;color:var(--gold);opacity:.85}
-.clock .s{color:var(--gold-hi)}
+.clock .u{font-size:.5em;margin:0 .35em 0 .08em}
 
 /* the form: one column, GOV.UK-style patterns on navy */
 .group{margin-top:56px}
@@ -148,7 +147,7 @@ input.short{max-width:300px}
 .radio input:checked + span::before,.check input:checked + span::before{background:var(--gold);border-color:var(--gold)}
 .check > span::after{content:"";position:absolute;left:11px;top:5px;width:10px;height:18px;border:solid var(--night);border-width:0 3px 3px 0;transform:rotate(45deg);opacity:0}
 .check input:checked + span::after{opacity:1}
-.radio input:checked + span{color:var(--gold-hi)}
+.radio input:checked + span{color:var(--gold)}
 .radio input:focus-visible + span::before,.check input:focus-visible + span::before{outline:3px solid var(--gold-hi);outline-offset:3px}
 .radio:hover > span::before,.check:hover > span::before{border-color:var(--gold-hi)}
 .radio > span::before,.check > span::before{transition:background-color .12s,border-color .12s}
@@ -164,7 +163,7 @@ input.short{max-width:300px}
 .steps li{flex:1;padding-top:12px;border-top:4px solid var(--line);font-size:15px;line-height:1.35;color:var(--faint);counter-increment:step}
 .steps li::before{content:counter(step) ". "}
 .steps li.done{border-top-color:var(--gold);color:var(--soft)}
-.steps li[aria-current]{border-top-color:var(--gold-hi);color:var(--ivory);font-weight:600}
+.steps li[aria-current]{border-top-color:var(--gold);color:var(--ivory);font-weight:600}
 form.stepped .group{margin-top:0}
 form.stepped .group:not(.current){display:none}
 .error-summary{margin-bottom:44px;padding:24px 26px;border:3px solid var(--err);background:rgba(244,147,154,.06)}
