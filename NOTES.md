@@ -25,7 +25,7 @@ There is no merch, no podcast, no blog and no history section. Keep it that way 
 | Search engines | Blocked on purpose (`noindex, nofollow` in the page head and `Disallow: /` in `robots.txt`). Remove both at launch. |
 | The form | Checks every field and sends nothing. It ends on a "Preview only" panel. It needs a form backend before launch. Dylan offered to build one when the client says the word. |
 | Social icons | X, Instagram and Facebook icons sit in the footer and link to `#`. Swap in the real profile links once the accounts exist. |
-| Brand pack | Out of date. `brand/` still holds the earlier gold-and-navy brand (Lady Justice, the script "Doj" wordmark). The site moved to the broadcast brand on 11 December. Rebuild the pack in the new brand if the client wants social banners and avatars to match. |
+| Brand pack | Rebuilt in the broadcast brand on 11 December (`brand/`, zipped as `doj-victims-brand-pack.zip`, about 2 MB). |
 
 ## Hosting and publishing
 
@@ -50,7 +50,7 @@ There is no merch, no podcast, no blog and no history section. Keep it that way 
 | `img/banner-900.webp` | Lady Justice, used as a mask for the white version in the footer. `img/banner.webp` and `img/hancock.png` are no longer used. |
 | `img/og.png` | The share image, rendered from `tools/og.html`. |
 | `img/icon.svg`, `favicon.ico`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`, `site.webmanifest` | Browser and app icons, built by `tools/build_icons.py`. A red square with DOJ in white. |
-| `brand/` | The earlier gold brand pack. Has its own `brand/README.md`. |
+| `brand/` | The broadcast brand pack. Has its own `brand/README.md`. |
 | `tools/` | Scripts and templates for the icons, the share image and the gold brand pack, plus the comparison mock-ups from the design reviews. |
 
 ## The page from top to bottom
@@ -154,6 +154,7 @@ Each entry says what was decided, what was tried and turned down, and why. Most 
 
 ### 11 December 2026
 
+- **Brand pack rebuilt in the broadcast brand.** Dylan asked for every social asset redone in the new colors and branding, with several polish passes. See "The brand pack".
 - **Broadcast redesign.** Dylan told Claude to choose the colors and branding the client is really after and go all out, without typical AI design. Gold on navy, Cormorant Garamond and the script "Doj" read as a law firm or a foundation, which is the opposite of "Fox News version". The site moved to the flag's blue and red with white, one condensed grotesque (Archivo), a DOJ Victims bug in place of the script logo, cable-news lower thirds on the faces, and a light form section so the form is the loudest block on the page. Lady Justice stayed, small and white, in the footer. New icons and a new share image went with it. The gold brand pack was left as it was.
 - **Stripped further.** Dylan clarified that the client wants big photos at the top and almost no details, like Crypto Prisoners with everything stripped out. The hero went to the portraits with names, the headline, one line and one button. The signature animation, the subline about Congress, the sentences under the photos, the list section with its cards and counters, and the "Did the DOJ do this to you..." line were removed. The client's first paragraph came back later the same day, under the headline.
 - **Page rebuilt from the client's feedback.** Angela wants a stripped-down Fox News version of cryptoprisoners.com with even less information, so the submission section is huge, in the middle of the page and noteworthy, and so it pops and doesn't look like any other website. She wants to start with Ian Freeman, Nevin Shetty and Dr. Sanjeev Kumar, and Dr. Kumar makes it more white collar and less crypto. Eve had an issue only with the first screen. She asked to drop the logo there, put up photos of the people on the list with a tagline and subline, keep the rest of the layout, blend the two directions, and get Nevin up there.
@@ -175,9 +176,21 @@ Each entry says what was decided, what was tried and turned down, and why. Most 
 - **No fade anywhere** on the art. **D monogram retired** in favor of the scales. **No frame and no boxes** around the hero or the list.
 - **Hancock signature** written live in 1.5 seconds, the **time-served clock**, the **wheel of names**, the **three-step form**, a **color audit** and a final review that fixed a doubled focus outline, bold consent text and the wheel's edges.
 
-## The gold brand pack
+## The brand pack
 
-`brand/` (also zipped as `doj-victims-brand-pack.zip`, about 15 MB) holds the earlier brand: Lady Justice in gold and navy, the script "Doj" lockups and wordmarks, the scales mark, avatars, icons, social banners (X, Facebook, LinkedIn, YouTube, square, story, share image) and a brand sheet. Dylan sent it to the client on 10 December. It no longer matches the site. Its usage rules are in `brand/README.md`.
+`brand/` holds the broadcast brand, built by `tools/build_brand.py` from HTML rendered in Chromium with the site's own font file, so every file matches the site.
+
+| Folder | Contents |
+|---|---|
+| `logo/` | The bug as outlined SVG (white and blue VICTIMS), transparent PNGs 3000 wide, and on blue 2400×1000. The Lady Justice lockup (white Lady Justice on her plinth over the bug) on blue and transparent, 2400×1600. |
+| `avatar/` | The red DOJ square (main profile picture) and Lady Justice on blue, 1000×1000, circle-safe. |
+| `social/` | Share image 1200×630 (also copied to `img/og.png`), X header 1500×500 and LinkedIn banner 1584×396 (nothing in the left 400px under the profile picture), Facebook cover 1640×624 (message inside the middle 68% that phones show), YouTube banner 2560×1440 (inside the 1546×423 safe area), square post 1080×1080 and story 1080×1920 (clear of the top 250px and bottom 300px). Square and story end with "Submit a name at dojvictims.com". |
+| `icons/` | Copies of the site icons. |
+| top level | `lady-justice-white.png`, the gold master it is made from, and `brand-sheet.png` (1920×1200). |
+
+It was built in four passes. The first found the Lady Justice art missing (Chromium won't load local files as CSS masks, so she is now a white PNG made from the gold master's alpha) and headlines overflowing on the square post and story (both now flow in columns). The second placed her on the X and LinkedIn banners and trimmed the transparent logos. The third enlarged the bug in the lockup, lined her up with the banner headlines, and replaced all-caps section labels on the brand sheet with sentence case. The fourth checked every file against the platform overlays (profile pictures, phone crops, the YouTube safe area, story controls, circle crops) and pulled the story headline in from the right edge.
+
+The gold brand (script "Doj" wordmark, gold Lady Justice lockups, scales mark, Hancock signature) was removed from `brand/` on 11 December. It is in the git history, and the tools that built it are still in `tools/`.
 
 ## Writing rules for all site copy
 
@@ -197,7 +210,6 @@ These are Dylan's standing rules and apply to every word on the site and in mess
 2. Wait for the client's go-ahead on the form backend, then build it to capture submissions properly (the fields are already named for it).
 3. Connect dojvictims.com to GitHub Pages with the client. Remove `noindex` and the `robots.txt` block at launch.
 4. Link the three social icons to the real accounts.
-5. Rebuild the brand pack (banners, avatars, square post, story) in the broadcast brand if the client wants it.
 
 ## Tools
 
@@ -206,9 +218,10 @@ The tools were written for the Claude workspace and use absolute paths in places
 | Tool | Builds |
 |---|---|
 | `tools/build_icons.py` | `img/icon.svg`, `favicon.ico`, `apple-touch-icon.png`, `icon-192.png` and `icon-512.png`, outlined from Archivo at width 62 and weight 900. Run from the repo root. |
-| `tools/og.html` | The share image. Render at 1200×630 to `img/og.png` once the font has loaded. |
+| `tools/build_brand.py` | The whole broadcast brand pack, including the share image. Run from the repo root; pass part of a file name to rebuild just that file (for example `python3 tools/build_brand.py story`). Copy `brand/social/og-1200x630.png` to `img/og.png` after rebuilding it. |
+| `tools/og.html` | The earlier single-file share image template, kept for reference. |
 | `tools/shot.py` | Screenshots a page with Playwright for checking. |
-| `tools/wordmark.py`, `tools/build_brand_assets.py`, `tools/brand-sheet.html`, `tools/scalesvec.py` | The gold brand pack (wordmarks, lockups, banners, brand sheet, scales). They need the `@fontsource` packages for Great Vibes and Cormorant Garamond under `node_modules`. `build_brand_assets.py` runs from inside `tools/`, needs `tools/D-path.txt`, and takes `ONLY=lockup,square,story` to rebuild a subset. |
+| `tools/wordmark.py`, `tools/build_brand_assets.py`, `tools/brand-sheet.html`, `tools/scalesvec.py` | The old gold brand pack (no longer in `brand/`) (wordmarks, lockups, banners, brand sheet, scales). They need the `@fontsource` packages for Great Vibes and Cormorant Garamond under `node_modules`. `build_brand_assets.py` runs from inside `tools/`, needs `tools/D-path.txt`, and takes `ONLY=lockup,square,story` to rebuild a subset. |
 | `tools/test-*.html` | The 10 December comparison mock-ups for the capital J, the wordmark gap and the all-serif name. |
 
 After any change, bump the cache-busting number, commit, push both branches and check the live files.

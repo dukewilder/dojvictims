@@ -13,7 +13,7 @@ DOJ Victims is an independent citizen project. It keeps a public list of America
 
 ## Brand files
 
-The site uses the broadcast brand (the flag's blue and red, white, and Archivo). The `brand` folder still holds the earlier gold brand pack (Lady Justice lockups, wordmarks, the scales mark, avatars, icons, social banners and a brand sheet), which no longer matches the site. The `tools` folder holds the scripts that build the icons, the share image and the gold pack.
+The site and the `brand` folder use the broadcast brand (the flag's blue and red, white, and Archivo). The brand pack has logos, avatars, social banners, posts, icons and a brand sheet; its own README has the rules. `tools/build_brand.py` builds it.
 
 ## Project notes
 
