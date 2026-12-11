@@ -34,7 +34,7 @@ There is no merch, no podcast, no blog and no history section. Keep it that way 
 - GitHub Pages serves the `gh-pages` branch, so every change goes to both branches:
   `git push origin main && git push origin main:gh-pages`
 - Pages takes about a minute to update. Check with curl before calling a change live.
-- The stylesheet and script are cache-busted with a query string in `index.html`. Bump the number on every change to that file. Current versions are `css/site.css?v=30` and `js/site.js?v=14`.
+- The stylesheet and script are cache-busted with a query string in `index.html`. Bump the number on every change to that file. Current versions are `css/site.css?v=32` and `js/site.js?v=14`.
 - `.nojekyll` stops GitHub from running Jekyll over the files.
 - Link previews (iMessage, X, Slack, Facebook) cache the share image. A new `img/og.png` can take a while to show where the link was already shared. X's card validator or a fresh paste of the link forces a refresh.
 - Local testing uses `python3 -m http.server 8805` in the repo folder and Playwright screenshots (`tools/shot.py url out width height [full]`).
@@ -56,7 +56,7 @@ There is no merch, no podcast, no blog and no history section. Keep it that way 
 
 ## The page from top to bottom
 
-The page was rebuilt on 11 December after feedback from the client's team (see the decision log). The order is hero, form, list, footer.
+The page was rebuilt on 11 December after feedback from the client's team (see the decision log). The order is hero, form, footer.
 
 ### Top bar
 
@@ -64,15 +64,13 @@ A thin bar across the top with the wordmark at small size on the left and a gold
 
 ### Hero
 
-On desktop (1100px and wider) the hero fills the rest of the first screen in two columns. On phones it stacks with the faces first.
+Stripped right down, on the client's instruction ("very little details and info"). Three big portraits run across the top with only the name over the bottom of each photo. Under them sit the headline "Biden’s DOJ locked them up to send a message.", one gold italic line "One signature from the President brings them home." and one "Submit a name" button. On desktop the whole hero fits on the first screen down to 1280×720. On phones the three portraits sit in a row of tall crops above the headline. The Hancock signature animation is no longer on the page.
 
-- **The message (left).** Headline "Biden’s DOJ locked them up to send a message." in ivory Cormorant Garamond Bold, on three lines at every desktop width from 1100 to 2560. Then the subline "Hardworking Americans are sitting in federal prison for crimes Congress never wrote. Help us get every name to the President." Then the Hancock signature writing itself on the signature line, "One signature brings them home." in gold italic, and two buttons, "Submit a name" (to `#submit`) and "See the list" (to `#list`).
-- **The faces (right).** Three portraits in 4:5 frames with a fine gold border, the outer two set lower than the middle one. Each has the name in Cormorant and the sentence in gold underneath ("8 years in federal prison"). On phones the sentence shortens to "8 years". The first three people are Ian Freeman, Nevin Shetty and Dr. Sanjeev Kumar, the three the client chose to start with.
-- **Placeholder photos.** All six portraits (three in the hero, three on the cards) use `img/people/placeholder.svg`, a plain navy silhouette. Real photos from the client go in `img/people/` and replace the `src` on each `img`. Claude does not pull photos of real people off the web into the site, so the photos have to come from the client.
+The first three people are Ian Freeman, Nevin Shetty and Dr. Sanjeev Kumar, the three the client chose to start with. All three portraits use `img/people/placeholder.svg`, a plain navy silhouette. Real photos from the client go in `img/people/` and replace the `src` on each `img`. Claude does not pull photos of real people off the web into the site, so the photos have to come from the client.
 
 ### The form (`#submit`)
 
-The biggest thing on the page, straight after the hero on the lighter Band background. Centered heading "Get on the List" at up to 96px, the client's mission paragraph, the "Did the DOJ do this to you..." ask and "Three short steps. Nothing goes public without your consent." The form sits centered underneath, up to 760px wide.
+The biggest thing on the page, straight after the hero on the lighter Band background. Centered heading "Get on the List" at up to 96px, the client's mission paragraph and "Three short steps. Nothing goes public without your consent." The form sits centered underneath, up to 760px wide.
 
 The form itself is unchanged. It runs in three steps with a progress bar of three segments above it.
 
@@ -86,17 +84,9 @@ Just above the Continue button a step counter repeats the progress, with three s
 
 Continue checks the current step before moving on. Enter acts as Continue. Errors show beside each field and in a summary box at the top that takes focus. Sending shows the "Preview only" panel with a link back to the form.
 
-### The list (`#list`)
+### The list section
 
-Heading "The DOJ Victims List" and the client's first paragraph as the lede. Then one card per person in a row of three (a single column on phones, with the photo on the left). Each card has the portrait, the name, a role line, the sentence in gold and one line about the case.
-
-| Person | Role | Sentence | Line | Custody date |
-|---|---|---|---|---|
-| Ian Freeman | Libertarian radio host | 8 years | Sentenced for selling Bitcoin to people who wanted out of the banking system. | 2023-10-02 |
-| Nevin Shetty | Former startup CFO | 2 years (sentenced 5 March 2026) | Convicted of wire fraud after a company investment was lost in the 2022 crypto crash. | not known yet |
-| Dr. Sanjeev Kumar | none yet | none yet | Case details coming soon. | not known yet |
-
-Below the cards the counters show the number of names and the live time-served clock. The clock adds up the time since each `data-since` date on the cards, so it only counts people with a custody date. The turning wheel of names is gone; its code is still in `js/site.js` and does nothing without a `[data-roll]` element.
+Removed on 11 December. The portraits in the hero are the list for now. The cards, the client's first paragraph ("The Biden administration circumvented Congress...") and the counters came off the page with it; the paragraph is kept here in case it comes back. The counter code in `js/site.js` does nothing without its elements.
 
 ### Footer
 
@@ -163,6 +153,7 @@ Each entry says what was decided, what was tried and turned down, and why. Most 
 
 ### 11 December 2026
 
+- **Stripped further.** Dylan clarified that the client wants big photos at the top and almost no details, like Crypto Prisoners with everything stripped out. The hero now has only the portraits with names, the headline, one line and one button. The signature animation, the subline about Congress, the sentences under the photos, the list section with its cards and counters, and the "Did the DOJ do this to you..." line were removed.
 - **Page rebuilt from the client's feedback.** Angela (the client) wants a stripped-down Fox News version of cryptoprisoners.com with even less information, so the submission section is huge, in the middle of the page and noteworthy, and so it pops and doesn't look like any other website. She wants to start with Ian Freeman, Nevin Shetty and Dr. Sanjeev Kumar, and Dr. Kumar makes it more white collar and less crypto. Eve, on her team, had an issue only with the first screen. She asked to drop the logo there, put up photos of the people on the list with a tagline and subline, keep the rest of the layout, blend the two directions, and get Nevin up there. Dylan kept the colors. The result is the order hero, form, list, footer. The hero has the faces and the message, the form moved up and got bigger, the list became three photo cards, and the turning wheel was dropped. Lady Justice moved from the top of the page to a small lockup in the footer, so the brand work still lives on the site and in the brand pack.
 - **New headline.** The client said the problem needed to be clearer above the fold. "Targeted by their own government." became "Biden’s DOJ locked them up to send a message." It names who did it, what they did and why, and sets up the signature and "One signature brings them home" as the answer. The page description, share description, banners, square post, story and brand sheet carry the new line. The banners and story set it on three lines (Biden’s DOJ / locked them up / to send a message).
 - **The client's statement added.** The client sent a two-paragraph statement titled "The DOJ Victims List". It was split by job, not stacked in one block. The first paragraph (what was done to these people) became the list section's lede, and the list heading took the client's title. The second paragraph (the mission to collect every name) went at the top of the form section, because it is the reason to fill the form in, and the existing "Did the DOJ do this to you..." ask follows it. The hero stays as it is. The wording is the client's, with one typo fixed ("There stories" to "Their stories").
