@@ -20,6 +20,7 @@ There is no merch, no podcast, no blog and no history section. Keep it that way 
 | Item | State |
 |---|---|
 | Live preview | https://dukewilder.github.io/dojvictims/ |
+| Photos | Placeholders. The client is sending photos of Ian Freeman, Nevin Shetty and Dr. Sanjeev Kumar, and details on Dr. Kumar. |
 | Custom domain | dojvictims.com is bought and not yet connected. Dylan will walk the client through connecting it. |
 | Search engines | Blocked on purpose (`noindex, nofollow` in the page head and `Disallow: /` in `robots.txt`). Remove both at launch. |
 | The form | Checks every field and sends nothing. It ends on a "Preview only" panel. It needs a form backend before launch. Dylan offered to build one when the client says the word. |
@@ -33,7 +34,7 @@ There is no merch, no podcast, no blog and no history section. Keep it that way 
 - GitHub Pages serves the `gh-pages` branch, so every change goes to both branches:
   `git push origin main && git push origin main:gh-pages`
 - Pages takes about a minute to update. Check with curl before calling a change live.
-- The stylesheet and script are cache-busted with a query string in `index.html`. Bump the number on every change to that file. Current versions are `css/site.css?v=28` and `js/site.js?v=14`.
+- The stylesheet and script are cache-busted with a query string in `index.html`. Bump the number on every change to that file. Current versions are `css/site.css?v=30` and `js/site.js?v=14`.
 - `.nojekyll` stops GitHub from running Jekyll over the files.
 - Link previews (iMessage, X, Slack, Facebook) cache the share image. A new `img/og.png` can take a while to show where the link was already shared. X's card validator or a fresh paste of the link forces a refresh.
 - Local testing uses `python3 -m http.server 8805` in the repo folder and Playwright screenshots (`tools/shot.py url out width height [full]`).
@@ -55,55 +56,51 @@ There is no merch, no podcast, no blog and no history section. Keep it that way 
 
 ## The page from top to bottom
 
-### Header and hero
+The page was rebuilt on 11 December after feedback from the client's team (see the decision log). The order is hero, form, list, footer.
 
-On phones the header stacks. Lady Justice on her plinth comes first, then the wordmark, then the hero.
+### Top bar
 
-Lady Justice, the plinth and the wordmark are one unit (`.figure`) that scales as a whole. The wordmark sits inside the figure and is sized in container units, `font-size:11.34cqw` with `margin-top:8cqw`, so at every screen size the name's ink is 85.7% of Lady Justice's width and starts 4.4% of her width below the plinth. Those numbers come from a screenshot Dylan approved on 10 December, and measurements at eight screen sizes from 320 to 2560 wide all hold them. Before that, the name had its own pixel sizes at each breakpoint, so the lady and the name grew and shrank separately.
+A thin bar across the top with the wordmark at small size on the left and a gold "Submit a name" button on the right, with a fine gold line under it.
 
-At 1100px and wider the header fills the screen (`min-height:100svh`, capped at 1560px wide) and splits into two halves with a thin vertical gold rule between them that fades out at both ends. The left half holds Lady Justice, the plinth and the wordmark. The right half holds the message. There is no frame or box around either half.
+### Hero
 
-The hero, in order:
+On desktop (1100px and wider) the hero fills the rest of the first screen in two columns. On phones it stacks with the faces first.
 
-1. Headline "Biden’s DOJ locked them up to send a message." in ivory Cormorant Garamond Bold. It replaced "Targeted by their own government." on 11 December, after the client said the problem needed to be clearer above the fold.
-2. A signature line with a gold X at its left end. John Hancock's real signature writes itself across the line in 1.5 seconds when the page loads.
-3. "One signature brings them home." in gold Cormorant Garamond Medium Italic.
-4. Two buttons side by side. "Get on the list" (solid gold, navy text) goes to `#submit`. "See the list" (gold outline) goes to `#list`.
-
-Behind the left half sits a soft blue glow (`rgba(46,74,140)`) centered on Lady Justice. It is drawn on a full-width `.doc::before` layer so it fades out softly in every direction at any screen width. Before 10 December it was painted on the header box itself, which is capped at 1560px, so on wide monitors it stopped in a hard vertical line at the box edge. `body{overflow-x:clip}` stops the full-width layer from causing sideways scrolling.
-
-### The signature animation
-
-`img/hancock.png` stores the traced signature in two channels. Green holds how much ink each pixel has. Red holds the moment the pen reaches that pixel, from 0 to 250 across the signing. `js/site.js` paints the canvas each frame with only the ink the pen has reached so far, so the signature appears to be written stroke by stroke. Ink is drawn in the brand gold (201, 169, 97). The canvas reads `data-ms="1500"` for the duration. Visitors who ask for reduced motion see the finished signature at once.
-
-### The list section (`#list`)
-
-- Heading "The DOJ Victims List" and the client's first paragraph as the lede ("The Biden administration circumvented Congress by using the DOJ and the SEC to prosecute hardworking Americans..."). This replaced Dylan's earlier lede on 11 December.
-- The names turn slowly on a 3D drum, like a wheel of type. Each row is placed with `translateZ(-R) rotateX(-angle) translateZ(R)` and scaled by the square root of its cosine, so names curve away, shrink and fade toward the top and bottom. A mask fades the top and bottom edges. The number of visible rows comes from the `--rows` CSS variable. Reduced-motion visitors get a still list.
-- Two counters. "names on the list" shows 12. "time served so far" adds up the time since each `data-since` date on the list items and ticks live in years, days and h:m:s. Because three people carry a date, the seconds climb three per second, one for each person serving.
-- On desktop the section is two columns. The heading, lede and counters sit on the left, a fading vertical gold rule runs down the middle, and the wheel sits on the right.
+- **The message (left).** Headline "Biden’s DOJ locked them up to send a message." in ivory Cormorant Garamond Bold, on three lines at every desktop width from 1100 to 2560. Then the subline "Hardworking Americans are sitting in federal prison for crimes Congress never wrote. Help us get every name to the President." Then the Hancock signature writing itself on the signature line, "One signature brings them home." in gold italic, and two buttons, "Submit a name" (to `#submit`) and "See the list" (to `#list`).
+- **The faces (right).** Three portraits in 4:5 frames with a fine gold border, the outer two set lower than the middle one. Each has the name in Cormorant and the sentence in gold underneath ("8 years in federal prison"). On phones the sentence shortens to "8 years". The first three people are Ian Freeman, Nevin Shetty and Dr. Sanjeev Kumar, the three the client chose to start with.
+- **Placeholder photos.** All six portraits (three in the hero, three on the cards) use `img/people/placeholder.svg`, a plain navy silhouette. Real photos from the client go in `img/people/` and replace the `src` on each `img`. Claude does not pull photos of real people off the web into the site, so the photos have to come from the client.
 
 ### The form (`#submit`)
 
-Heading "Get on the List", then the client's mission paragraph ("The number of individuals who have been unjustly prosecuted by the DOJ is untold. Our mission is to collect the names of every victim of DOJ weaponization..."), then "Did the DOJ do this to you or someone in your family? Tell us about the case. We put it in front of the people who can end it." and the line "Three short steps. Nothing goes public without your consent."
+The biggest thing on the page, straight after the hero on the lighter Band background. Centered heading "Get on the List" at up to 96px, the client's mission paragraph, the "Did the DOJ do this to you..." ask and "Three short steps. Nothing goes public without your consent." The form sits centered underneath, up to 760px wide.
 
-The form runs in three steps with a progress bar of three segments above it.
+The form itself is unchanged. It runs in three steps with a progress bar of three segments above it.
 
 1. **The person charged.** Full name, case number (optional, with an example), whether they are in prison now (a Yes reveals an optional federal inmate number), sentence, restitution owed, what the DOJ charged them with, whether they have applied for clemency, their lawyer's contact details, and groups that have spoken up for them.
 2. **Your contact details.** Whether this is your own case (a No reveals "Your full name"), email address and phone number (optional).
 3. **Privacy.** Whether their name can go on the public list (No keeps it private but still shares the case with the White House), and a consent checkbox.
 
-Every required question has a small red asterisk (`#EF5B5F`, 5.4:1 against the background) after its label, and a key at the top of the form reads "* Required". Optional questions keep their "(optional)" tag. The asterisk is hidden from screen readers, because the fields carry `required` and announce it themselves. A word joiner (`&#8288;`) before each asterisk stops it wrapping onto a line of its own on phones. Added on 10 December.
+Every required question has a small red asterisk (`#EF5B5F`, 5.4:1 against the background) after its label, and a key at the top of the form reads "* Required". Optional questions keep their "(optional)" tag. The asterisk is hidden from screen readers, because the fields carry `required` and announce it themselves. A word joiner (`&#8288;`) before each asterisk stops it wrapping onto a line of its own on phones.
 
-Just above the Continue button a step counter repeats the progress, with three short bars, "Step 1 of 3" and the next step's name on the right ("Next: Your contact details", then "Next: Privacy", then "Last step"). It was added on 10 December so people can follow along without scrolling back to the bar at the top. On phones the three short bars are hidden so the line fits on one row down to 320px wide. Screen readers skip it because the top bar already announces the current step.
+Just above the Continue button a step counter repeats the progress, with three short bars, "Step 1 of 3" and the next step's name on the right ("Next: Your contact details", then "Next: Privacy", then "Last step"). On phones the three short bars are hidden so the line fits on one row down to 320px wide. Screen readers skip it because the top bar already announces the current step.
 
-Continue checks the current step before moving on. Enter acts as Continue. Errors show beside each field and in a summary box at the top that takes focus. Sending shows the "Preview only" panel with a link back to the form. On desktop the heading and lede sit on the left and the form on the right.
+Continue checks the current step before moving on. Enter acts as Continue. Errors show beside each field and in a summary box at the top that takes focus. Sending shows the "Preview only" panel with a link back to the form.
+
+### The list (`#list`)
+
+Heading "The DOJ Victims List" and the client's first paragraph as the lede. Then one card per person in a row of three (a single column on phones, with the photo on the left). Each card has the portrait, the name, a role line, the sentence in gold and one line about the case.
+
+| Person | Role | Sentence | Line | Custody date |
+|---|---|---|---|---|
+| Ian Freeman | Libertarian radio host | 8 years | Sentenced for selling Bitcoin to people who wanted out of the banking system. | 2023-10-02 |
+| Nevin Shetty | Former startup CFO | 2 years (sentenced 5 March 2026) | Convicted of wire fraud after a company investment was lost in the 2022 crypto crash. | not known yet |
+| Dr. Sanjeev Kumar | none yet | none yet | Case details coming soon. | not known yet |
+
+Below the cards the counters show the number of names and the live time-served clock. The clock adds up the time since each `data-since` date on the cards, so it only counts people with a custody date. The turning wheel of names is gone; its code is still in `js/site.js` and does nothing without a `[data-roll]` element.
 
 ### Footer
 
-Deep navy (`#070F24`) with a gold line along its top edge. It holds the wordmark at 28px, the three social icons, the line "DOJ Victims is an independent citizen project. It is not a government website, and it has no connection to the Department of Justice or the White House." and the copyright line.
-
-The icons are 44px gold-outlined circles, large enough to tap on a phone, and fill solid gold on hover.
+Deep navy (`#070F24`) with a gold line along its top edge. Lady Justice on her plinth with the wordmark sits here at 260px wide (the full lockup, linking back to the top), then the X, Instagram and Facebook icons, the not-a-government notice and the copyright line.
 
 ## The brand system
 
@@ -166,6 +163,7 @@ Each entry says what was decided, what was tried and turned down, and why. Most 
 
 ### 11 December 2026
 
+- **Page rebuilt from the client's feedback.** Angela (the client) wants a stripped-down Fox News version of cryptoprisoners.com with even less information, so the submission section is huge, in the middle of the page and noteworthy, and so it pops and doesn't look like any other website. She wants to start with Ian Freeman, Nevin Shetty and Dr. Sanjeev Kumar, and Dr. Kumar makes it more white collar and less crypto. Eve, on her team, had an issue only with the first screen. She asked to drop the logo there, put up photos of the people on the list with a tagline and subline, keep the rest of the layout, blend the two directions, and get Nevin up there. Dylan kept the colors. The result is the order hero, form, list, footer. The hero has the faces and the message, the form moved up and got bigger, the list became three photo cards, and the turning wheel was dropped. Lady Justice moved from the top of the page to a small lockup in the footer, so the brand work still lives on the site and in the brand pack.
 - **New headline.** The client said the problem needed to be clearer above the fold. "Targeted by their own government." became "Biden’s DOJ locked them up to send a message." It names who did it, what they did and why, and sets up the signature and "One signature brings them home" as the answer. The page description, share description, banners, square post, story and brand sheet carry the new line. The banners and story set it on three lines (Biden’s DOJ / locked them up / to send a message).
 - **The client's statement added.** The client sent a two-paragraph statement titled "The DOJ Victims List". It was split by job, not stacked in one block. The first paragraph (what was done to these people) became the list section's lede, and the list heading took the client's title. The second paragraph (the mission to collect every name) went at the top of the form section, because it is the reason to fill the form in, and the existing "Did the DOJ do this to you..." ask follows it. The hero stays as it is. The wording is the client's, with one typo fixed ("There stories" to "Their stories").
 
