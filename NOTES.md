@@ -33,7 +33,7 @@ There is no merch, no podcast, no blog and no history section. Keep it that way 
 - GitHub Pages serves the `gh-pages` branch, so every change goes to both branches:
   `git push origin main && git push origin main:gh-pages`
 - Pages takes about a minute to update. Check with curl before calling a change live.
-- The stylesheet and script are cache-busted with a query string in `index.html`. Bump the number on every change to that file. Current versions are `css/site.css?v=27` and `js/site.js?v=14`.
+- The stylesheet and script are cache-busted with a query string in `index.html`. Bump the number on every change to that file. Current versions are `css/site.css?v=28` and `js/site.js?v=14`.
 - `.nojekyll` stops GitHub from running Jekyll over the files.
 - Link previews (iMessage, X, Slack, Facebook) cache the share image. A new `img/og.png` can take a while to show where the link was already shared. X's card validator or a fresh paste of the link forces a refresh.
 - Local testing uses `python3 -m http.server 8805` in the repo folder and Playwright screenshots (`tools/shot.py url out width height [full]`).
@@ -78,14 +78,14 @@ Behind the left half sits a soft blue glow (`rgba(46,74,140)`) centered on Lady 
 
 ### The list section (`#list`)
 
-- Heading "The List" and the lede "The Justice Department piled charges on these Americans and locked them up to send a message. A pardon from the President ends it."
+- Heading "The DOJ Victims List" and the client's first paragraph as the lede ("The Biden administration circumvented Congress by using the DOJ and the SEC to prosecute hardworking Americans..."). This replaced Dylan's earlier lede on 11 December.
 - The names turn slowly on a 3D drum, like a wheel of type. Each row is placed with `translateZ(-R) rotateX(-angle) translateZ(R)` and scaled by the square root of its cosine, so names curve away, shrink and fade toward the top and bottom. A mask fades the top and bottom edges. The number of visible rows comes from the `--rows` CSS variable. Reduced-motion visitors get a still list.
 - Two counters. "names on the list" shows 12. "time served so far" adds up the time since each `data-since` date on the list items and ticks live in years, days and h:m:s. Because three people carry a date, the seconds climb three per second, one for each person serving.
 - On desktop the section is two columns. The heading, lede and counters sit on the left, a fading vertical gold rule runs down the middle, and the wheel sits on the right.
 
 ### The form (`#submit`)
 
-Heading "Get on the List", the lede "Did the DOJ do this to you or someone in your family? Tell us about the case. We put it in front of the people who can end it." and the line "Three short steps. Nothing goes public without your consent."
+Heading "Get on the List", then the client's mission paragraph ("The number of individuals who have been unjustly prosecuted by the DOJ is untold. Our mission is to collect the names of every victim of DOJ weaponization..."), then "Did the DOJ do this to you or someone in your family? Tell us about the case. We put it in front of the people who can end it." and the line "Three short steps. Nothing goes public without your consent."
 
 The form runs in three steps with a progress bar of three segments above it.
 
@@ -164,6 +164,10 @@ John Hancock's real signature from the Declaration of Independence, traced and c
 
 Each entry says what was decided, what was tried and turned down, and why. Most recent first.
 
+### 11 December 2026
+
+- **The client's statement added.** The client sent a two-paragraph statement titled "The DOJ Victims List". It was split by job, not stacked in one block. The first paragraph (what was done to these people) became the list section's lede, and the list heading took the client's title. The second paragraph (the mission to collect every name) went at the top of the form section, because it is the reason to fill the form in, and the existing "Did the DOJ do this to you..." ask follows it. The hero stays as it is. The wording is the client's, with one typo fixed ("There stories" to "Their stories").
+
 ### 10 December 2026
 
 - **Lady Justice and the name locked together.** Dylan didn't like the art and the name resizing separately (the lady got bigger while the words got smaller at some widths). The name now scales with her everywhere, at the proportions above. The brand lockups, square post, story and brand sheet were redrawn at the same proportions (name 86.1% of the art box, 4.4% gap). The four wide banners (X, Facebook, LinkedIn, YouTube) set the name beside her and were left alone.
@@ -225,14 +229,14 @@ Before launch, the client's real list replaces them, and each entry needs checki
 
 - Ross Ulbricht has already been pardoned (January 2025).
 - Alexey Pertsev was prosecuted in the Netherlands, not by the DOJ.
-- Assange, Pertsev and Sterlingov are not Americans, so the lede's "these Americans" doesn't fit them. Fix either the names or the line once the real list arrives.
+- Assange, Pertsev and Sterlingov are not Americans, and the client's lede describes "hardworking Americans" prosecuted under the Biden administration. Snowden, Assange and others were charged before 2021. The real list should match that copy, or the copy should widen.
 - Custody dates drive the clock, so every name on the real list should get a `data-since` date, or the clock should count only the people who have one.
 
 ## Open items
 
 1. Wait for the client's go-ahead on the form backend, then build it to capture submissions properly (the fields are already named for it).
 2. Connect dojvictims.com to GitHub Pages with the client. Remove `noindex` and the `robots.txt` block at launch.
-3. Replace the placeholder names and recheck the lede.
+3. Replace the placeholder names and check them against the client's lede.
 4. Link the three social icons to the real accounts.
 5. Decide on the wordmark gap (0.25em recommended) and on the Parisienne capital J (offered, not chosen). Either change has to be made on the site (`.scr` margin and path) and rerun through `tools/wordmark.py`, `tools/build_brand_assets.py` and `tools/brand-sheet.html`.
 6. A custody-date field on the form was suggested so the clock can count new cases.

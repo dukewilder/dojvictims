@@ -97,6 +97,7 @@ h2{font-family:var(--serif);font-weight:700;font-size:clamp(40px,5vw,60px);line-
 .lede{margin-top:18px;text-wrap:balance;font-size:clamp(18px,1.7vw,20px);line-height:1.6;color:var(--soft)}
 
 #list .head{margin-bottom:12px}
+.lede + .lede{margin-top:14px}
 /* the list: gold names on a slowly turning wheel. Static and stacked without JS or with reduced motion. */
 .roll{text-align:center}
 .names li{font-family:var(--serif);font-weight:700;font-size:clamp(30px,4.2vw,50px);line-height:1.15;color:var(--gold);padding:.16em 0;text-wrap:balance}
