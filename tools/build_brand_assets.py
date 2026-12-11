@@ -32,20 +32,20 @@ h1{{font-weight:700;color:#F1EADB;line-height:1}} .pr{{font-style:italic;font-we
 '''
 def page(w,h,body,extra='',bg='navy'): return f'<!doctype html><html><head><style>{css} body{{width:{w}px;height:{h}px}} {extra}</style></head><body class="{bg}">{body}</body></html>'
 def wide(w,h,artw,fs,gap,gx='30%',pl=0,pr=0):   # art on the left half, name and line on the right
-    return page(w,h,f'''<div class="w"><div class="art"><img class="im" src="{art}">{plinth}</div><div class="t"><div class="lock">{wm}</div><h1>Targeted by their<br>own government.</h1></div></div>''',
+    return page(w,h,f'''<div class="w"><div class="art"><img class="im" src="{art}">{plinth}</div><div class="t"><div class="lock">{wm}</div><h1>Biden’s DOJ<br>locked them up<br>to send a message.</h1></div></div>''',
       f'''.navy{{--gx:{gx}}} .w{{position:absolute;inset:0;padding:0 {pr}px 0 {pl}px;display:flex;align-items:center;justify-content:center;gap:{gap}px}} .w .art{{width:{artw}px;margin:0;flex:none}} .t{{width:{int(artw*.92)}px;text-align:center;font-size:{fs}px}}
           .lock{{width:100%}} .rule{{margin:.55em auto 0;width:80%;font-size:.42em}} h1{{font-size:{fs*1.02}px;margin-top:.62em}}''')
 jobs={}
 # social
-jobs['social/og-1200x630.png']=(1200,630,page(1200,630,f'''<div class="c"><div class="art"><img class="im" src="{art}">{plinth}</div><div class="lock">{wm}</div><h1>Targeted by their own government.</h1></div>''',
+jobs['social/og-1200x630.png']=(1200,630,page(1200,630,f'''<div class="c"><div class="art"><img class="im" src="{art}">{plinth}</div><div class="lock">{wm}</div><h1>Biden’s DOJ locked them up to send a message.</h1></div>''',
   '.c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center} .art{width:600px} .lock{width:430px;margin-top:40px} .rule{width:440px;margin-top:16px;font-size:18px} h1{font-size:56px;margin-top:22px}'))
 jobs['social/x-header-1500x500.png']=(1500,500,wide(1500,500,560,62,58,'42%',pl=330,pr=40))
 jobs['social/facebook-cover-1640x624.png']=(1640,624,wide(1640,624,540,62,54,'40%'))
 jobs['social/linkedin-banner-1584x396.png']=(1584,396,wide(1584,396,540,58,58,'44%',pl=330,pr=60))
 jobs['social/youtube-banner-2560x1440.png']=(2560,1440,wide(2560,1440,720,82,90,'40%'))
-jobs['social/square-post-1080x1080.png']=(1080,1080,page(1080,1080,f'''<div class="c"><div class="art"><img class="im" src="{art}">{plinth}</div><div class="lock">{wm}</div><h1>Targeted by their<br>own government.</h1><div class="sigl"><span class="x">X</span><span class="ln"><img src="{sig}"></span></div><p class="pr">One signature brings them home.</p></div>''',
+jobs['social/square-post-1080x1080.png']=(1080,1080,page(1080,1080,f'''<div class="c"><div class="art"><img class="im" src="{art}">{plinth}</div><div class="lock">{wm}</div><h1>Biden’s DOJ locked them up<br>to send a message.</h1><div class="sigl"><span class="x">X</span><span class="ln"><img src="{sig}"></span></div><p class="pr">One signature brings them home.</p></div>''',
   '.c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center} .art{width:740px} .lock{width:637px;margin-top:33px} .rule{width:520px;margin-top:20px;font-size:20px} h1{font-size:78px;margin-top:40px;text-align:center} .sigl{width:520px;margin-top:66px;font-size:46px} .pr{font-size:40px;margin-top:84px}'))
-jobs['social/story-1080x1920.png']=(1080,1920,page(1080,1920,f'''<div class="c"><div class="art"><img class="im" src="{art}">{plinth}</div><div class="lock">{wm}</div><h1>Targeted by their<br>own government.</h1><div class="sigl"><span class="x">X</span><span class="ln"><img src="{sig}"></span></div><p class="pr">One signature brings them home.</p></div>''',
+jobs['social/story-1080x1920.png']=(1080,1920,page(1080,1920,f'''<div class="c"><div class="art"><img class="im" src="{art}">{plinth}</div><div class="lock">{wm}</div><h1>Biden’s DOJ<br>locked them up<br>to send a message.</h1><div class="sigl"><span class="x">X</span><span class="ln"><img src="{sig}"></span></div><p class="pr">One signature brings them home.</p></div>''',
   '.c{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center} .art{width:1000px} .lock{width:861px;margin-top:44px} .rule{width:720px;margin-top:30px;font-size:28px} h1{font-size:120px;margin-top:110px;text-align:center} .sigl{width:780px;margin-top:130px;font-size:68px} .pr{font-size:60px;margin-top:140px}'))
 # avatars
 jobs['avatar/avatar-lady-justice-1000.png']=(1000,1000,page(1000,1000,f'<img src="{art}" style="position:absolute;width:2300px;left:-30px;top:150px">','.navy{--gx:52%}'))

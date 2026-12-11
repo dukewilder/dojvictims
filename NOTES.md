@@ -65,7 +65,7 @@ At 1100px and wider the header fills the screen (`min-height:100svh`, capped at 
 
 The hero, in order:
 
-1. Headline "Targeted by their own government." in ivory Cormorant Garamond Bold.
+1. Headline "Biden’s DOJ locked them up to send a message." in ivory Cormorant Garamond Bold. It replaced "Targeted by their own government." on 11 December, after the client said the problem needed to be clearer above the fold.
 2. A signature line with a gold X at its left end. John Hancock's real signature writes itself across the line in 1.5 seconds when the page loads.
 3. "One signature brings them home." in gold Cormorant Garamond Medium Italic.
 4. Two buttons side by side. "Get on the list" (solid gold, navy text) goes to `#submit`. "See the list" (gold outline) goes to `#list`.
@@ -166,6 +166,7 @@ Each entry says what was decided, what was tried and turned down, and why. Most 
 
 ### 11 December 2026
 
+- **New headline.** The client said the problem needed to be clearer above the fold. "Targeted by their own government." became "Biden’s DOJ locked them up to send a message." It names who did it, what they did and why, and sets up the signature and "One signature brings them home" as the answer. The page description, share description, banners, square post, story and brand sheet carry the new line. The banners and story set it on three lines (Biden’s DOJ / locked them up / to send a message).
 - **The client's statement added.** The client sent a two-paragraph statement titled "The DOJ Victims List". It was split by job, not stacked in one block. The first paragraph (what was done to these people) became the list section's lede, and the list heading took the client's title. The second paragraph (the mission to collect every name) went at the top of the form section, because it is the reason to fill the form in, and the existing "Did the DOJ do this to you..." ask follows it. The hero stays as it is. The wording is the client's, with one typo fixed ("There stories" to "Their stories").
 
 ### 10 December 2026
